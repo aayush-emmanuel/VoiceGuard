@@ -13,8 +13,8 @@ a training set, golden benchmark or held-out evaluation.
 
 | Dataset | Verified source and license | Intended use | Acquisition status |
 |---|---|---|---|
-| ABCD | [Official repository](https://github.com/asappresearch/abcd); [MIT notice](https://github.com/asappresearch/abcd/blob/master/LICENSE), ASAPP Research 2021 | Procedure/action and ingestion robustness; retail domain | Not downloaded; revision/hash pending |
-| Taskmaster-2 | [Official documentation](https://github.com/google-research-datasets/Taskmaster/blob/master/TM-2-2020/README.md); CC BY 4.0 | Dialogue styles and parser robustness | Not downloaded; revision/hash pending |
+| ABCD | [Official repository](https://github.com/asappresearch/abcd); [MIT notice](https://github.com/asappresearch/abcd/blob/master/LICENSE), ASAPP Research 2021 | Procedure/action and ingestion robustness; retail domain | Not downloaded; revision pinned in manifest; bytes/hash pending |
+| Taskmaster-2 | [Official documentation](https://github.com/google-research-datasets/Taskmaster/blob/master/TM-2-2020/README.md); CC BY 4.0 | Dialogue styles and parser robustness | Not downloaded; revision pinned in manifest; bytes/hash pending |
 
 ABCD documentation identifies data/abcd_v1.1.json.gz. Taskmaster-2 documents 17,289
 dialogues across seven domains in TM-2-2020/data. Utterances contain index, speaker
@@ -23,8 +23,9 @@ ground truth. Taskmaster attribution: Bill Byrne, Karthik Krishnamoorthi, Sarava
 Ganesh, Amit Dubey, Kyu-Young Kim and Andy Cedilnik, Google LLC.
 
 Website metadata/license checks succeeded via browsing. The local downloader cannot
-resolve api.github.com, so no acquired bytes, exact revisions or SHA-256 values are
-asserted. datasets/sources.json records null values deliberately.
+resolve api.github.com, so no acquired bytes or SHA-256 values are asserted. The connected GitHub API
+subsequently verified exact upstream revisions; datasets/sources.json records those
+revisions and keeps acquisition time/checksums null.
 
 ## Acquisition gate (Phase 03)
 

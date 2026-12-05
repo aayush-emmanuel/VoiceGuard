@@ -41,8 +41,8 @@ Docker (configuration supplied; local Docker unavailable):
 docker compose up --build --abort-on-container-exit --exit-code-from scaffold
 ```
 
-Container runtime has no network and runs unprivileged. Base image digest and cold
-build duration remain release checks. Current internal demo time was 0.015181 s;
+Container runtime has no network and runs unprivileged. The base image is digest-pinned from successful hosted CI. The initial hosted
+Compose build/run step took 13 seconds; arbitrary host cold builds remain unmeasured. Current internal demo time was 0.015181 s;
 that excludes process/build time and is not a throughput benchmark.
 
 ## Implemented

@@ -1,3 +1,13 @@
+# Verified execution measurement
+
+CI run https://github.com/aayush-emmanuel/VoiceGuard/actions/runs/47564189304
+on implementation commit 33eecf73d0d4fcf81491240f64e13be5d4d62791 passed.
+Ubuntu 24.04 hosted runner, Python 3.13.1, zero application dependencies:
+30 tests passed; Compose build plus four-sample audit step ran from
+20:14:26 to 20:14:39 UTC (13 seconds). Image layers were downloaded in the log.
+This supports the small sample execution requirement in that environment only.
+It is not a throughput, accuracy, full-application, or all-host cold-build guarantee.
+
 # Benchmark status
 
 No policy accuracy, inference latency, queue durability or throughput benchmark

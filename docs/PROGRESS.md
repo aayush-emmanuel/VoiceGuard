@@ -6,6 +6,15 @@ Phase 01 strict contracts/policy registry and a Phase 02 deterministic subset ar
 implemented. Phase 02 is not complete: contact/history/reference-fact evaluators
 remain explicit review. Scope is a runnable core, not a finished application.
 
+## Verified publication
+
+Published and remote-verified on main: 33eecf73d0d4fcf81491240f64e13be5d4d62791.
+44 project files uploaded via the authenticated connector; original remote README
+was replaced with the project documentation. No local .git bypass. Hosted CI run 47564189304 subsequently passed all tests and Docker sample execution.
+Compose step: 20:14:26–20:14:39 UTC, 13 seconds on GitHub Ubuntu runner.
+Follow-up pins the exact Python image digest seen in that run and upstream dataset
+revisions (not acquired bytes). The follow-up CI must be checked separately.
+
 ## This pass
 
 - Added src/voiceguard/contracts.py, engine.py, scripts/run.py, policies/baseline.json.
