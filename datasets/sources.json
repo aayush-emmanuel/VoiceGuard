@@ -1,0 +1,45 @@
+{
+  "manifest_version": "0.1",
+  "checked_on": "2026-12-06",
+  "sources": [
+    {
+      "id": "original-scaffold",
+      "origin": "agent-authored synthetic examples",
+      "path": [
+        "datasets/samples",
+        "datasets/scenarios"
+      ],
+      "record_count": 4,
+      "human_reviewed_count": 0,
+      "usage": "scaffold and future regression examples; not held-out benchmark",
+      "status": "bundled",
+      "contains_real_customer_data": false
+    },
+    {
+      "id": "abcd",
+      "url": "https://github.com/asappresearch/abcd",
+      "documented_path": "data/abcd_v1.1.json.gz",
+      "license": "MIT (repository notice checked; preserve notice at acquisition)",
+      "license_url": "https://github.com/asappresearch/abcd/blob/master/LICENSE",
+      "attribution": "ASAPP Research; Chen et al., 2021",
+      "revision": null,
+      "sha256": null,
+      "acquired_at": null,
+      "usage": "out-of-domain parser/procedure robustness only",
+      "status": "source_verified_download_blocked"
+    },
+    {
+      "id": "taskmaster-2",
+      "url": "https://github.com/google-research-datasets/Taskmaster/tree/master/TM-2-2020",
+      "documented_path": "TM-2-2020/data",
+      "license": "CC-BY-4.0",
+      "license_url": "https://github.com/google-research-datasets/Taskmaster/blob/master/TM-2-2020/README.md",
+      "attribution": "Bill Byrne, Karthik Krishnamoorthi, Saravanan Ganesh, Amit Dubey, Kyu-Young Kim, Andy Cedilnik; Google LLC",
+      "revision": null,
+      "sha256": null,
+      "acquired_at": null,
+      "usage": "out-of-domain conversational robustness only",
+      "status": "source_verified_download_blocked"
+    }
+  ]
+}

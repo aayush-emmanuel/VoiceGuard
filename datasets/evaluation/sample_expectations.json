@@ -1,0 +1,8 @@
+{
+  "status": "agent-authored draft, not human reviewed or a held-out benchmark",
+  "expectations": [
+    {"call_id":"SYNTH-001","policy_id":"INT-001","expected":"VIOLATION","reason":"Agent requests OTP"},
+    {"call_id":"SYNTH-002","policy_id":"INT-001","expected":"PASS","reason":"Warning against sharing; not a solicitation. This is not a whole-call PASS."},
+    {"call_id":"SYNTH-003","policy_id":"completeness","expected":"REVIEW_REQUIRED","reason":"Transcript explicitly incomplete"}
+  ]
+}

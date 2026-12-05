@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "source": "synthetic",
+  "call_id": "SYNTH-003",
+  "revision": 1,
+  "language": "en",
+  "transcript_complete": false,
+  "events": [
+    {"event_id":"e1","sequence":1,"type":"speech","speaker":"agent","text":"Before we continue, please"}
+  ]
+}

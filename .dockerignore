@@ -1,0 +1,10 @@
+.git
+.venv
+.uv-cache
+__pycache__
+.env
+*.pdf
+datasets/raw
+datasets/generated
+node_modules
+

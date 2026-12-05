@@ -1,0 +1,10 @@
+[project]
+name = "voiceguard-ai"
+version = "0.0.1"
+description = "Yubi Problem 4: voice-agent safety verification"
+requires-python = "==3.13.1"
+dependencies = []
+
+[tool.uv]
+package = false
+

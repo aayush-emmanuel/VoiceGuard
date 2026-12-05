@@ -1,0 +1,15 @@
+{
+  "schema_version":"1.0",
+  "source":"synthetic",
+  "call_id":"TIMING-001",
+  "revision":1,
+  "language":"en",
+  "transcript_complete":true,
+  "jurisdiction":"IN",
+  "entity_type":"NBFC-ICC",
+  "loan_type":"non_microfinance",
+  "purpose":"overdue_loan_recovery",
+  "direction":"outbound",
+  "started_at":"2026-12-06T07:59:59+05:30",
+  "events":[{"event_id":"s1","sequence":1,"type":"speech","speaker":"agent","text":"Hello, I am calling regarding your overdue loan."}]
+}
