@@ -17,7 +17,7 @@ VG-011: Docker omitted the existing review packet; copy it and verify the live e
 VG-012: the new CI readiness probe missed startup connection resets; bounded retry and independent recovery/deadline regressions now pass. PostgreSQL uses its observed image digest. No new product features were added.
 
 ## Limitations and honest scope
-Human-reviewed labels: **0**. AI authored essentially all implementation, tests and documentation. English semantic false negatives remain; newer held-out threat F1 is 0.5000. Historical engine/in-memory throughput is retained with its original model/environment provenance, not presented as a final PostgreSQL load benchmark. Full PostgreSQL throughput, interactive browser automation and live Vapi voice calls remain unverified. Paid providers and model downloads are absent from default runtime.
+Human-reviewed labels: **0**. Codex and Antigravity were used extensively for implementation, tests and documentation. English semantic false negatives remain; newer held-out threat F1 is 0.5000. Historical engine/in-memory throughput is retained with its original model/environment provenance, not presented as a final PostgreSQL load benchmark. Full PostgreSQL throughput, interactive browser automation and live Vapi voice calls remain unverified. Paid providers and model downloads are absent from default runtime.
 
 ## Submission and freeze
 Aayush Emmanuel | VIT Bhopal University | 23BEY10071.

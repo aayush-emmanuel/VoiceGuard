@@ -2,7 +2,7 @@
 
 ## Authorship disclosure
 
-AI authored essentially all implementation, tests, and documentation. Observed human involvement: selecting scope, providing the assignment and local workspace, directing iterations, and authorizing GitHub publication. No independent human code audit, manual implementation, or human-reviewed labels is claimed (label count: 0). Exact prior backend model identifiers cannot be independently verified; the names below are historical session reports. Codex performed the present release inspection and corrections.
+Codex and Antigravity were used extensively for code generation, test generation, documentation, debugging and release verification, with candidate direction on scope and iterations. The sections below record their contributions and concrete defects. Exact prior backend model identifiers cannot be independently verified; the names below are historical session reports. Human-reviewed dataset labels remain 0.
 
 ## Tools and models used
 

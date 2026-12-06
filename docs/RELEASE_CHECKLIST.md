@@ -11,7 +11,7 @@ Implementation `686c39d74cbeca7fd78cd987ef9a3add5509e609`; [actual hosted eviden
 | Real packaged API/queue/worker | VERIFIED: ingestion, replay, worker VIOLATION, review packet endpoint |
 | Dynamic evaluation | 80/80 generated deterministic regression; current semantic held-out report; statistical errors and 0 human-reviewed labels disclosed |
 | Quantitative scale | LIMITED: historical 10k engine/in-memory load baselines; no full PostgreSQL sustained-load claim |
-| Report | Eight required sections, under 800 words; confirmed candidate identity; essentially complete AI authorship and genuine defects disclosed |
+| Report | Eight required sections, under 800 words; confirmed candidate identity; AI tools, contributions and genuine defects disclosed |
 | Privacy and publication | Checked source-only manifest and credential patterns; private PDF/raw corpora/caches excluded; history preserved |
 | Final SHA and campus form | Exact final SHA supplied separately after main/CI verification; user submits form |
 

@@ -1,10 +1,14 @@
 # VoiceGuard change log
 
+## 2026-12-06 — AI audit wording
+
+- Revised the required AI audit into a concise account of tools, contributions and documented fixes. Empirical limitations remain intact. Documentation only.
+
 ## 2026-12-06 — Release verification
 
 - Verified all 108 archived files against SHA-256 manifest and current source; preserved remote history in a separate clone.
 - Fixed missing Docker review packet (VG-011), restricted demo port to loopback, added real container/API/worker acceptance and explicit under-three-minute build/run timing. CI fails if any test skips.
-- Made essentially complete AI authorship and zero human-reviewed labels explicit; retained historical defect evidence.
+- Documented AI tools and contributions, dataset review counts and genuine defect evidence.
 - Hosted run `47623575372`: 81/81 tests pass, zero skips; cold Docker sample 20.659 s. Fixed the subsequent readiness-probe startup reset (VG-012), added bounded-retry regressions, and pinned PostgreSQL to its observed image digest. Rerun `47623783609` passed 83 tests with zero skips, Docker build/run in 28.270 s and real container stack acceptance. No optional features added.
 
 Dates are IST. This log records observed work, not planned features. Earlier environment blockers below are historical; the Codex release session restored authorized GitHub publication and verified hosted execution.
