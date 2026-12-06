@@ -5,7 +5,7 @@
 - Verified all 108 archived files against SHA-256 manifest and current source; preserved remote history in a separate clone.
 - Fixed missing Docker review packet (VG-011), restricted demo port to loopback, added real container/API/worker acceptance and explicit under-three-minute build/run timing. CI fails if any test skips.
 - Made essentially complete AI authorship and zero human-reviewed labels explicit; retained historical defect evidence.
-- Local baseline: 71 tests pass, 10 PostgreSQL tests await hosted CI. No optional features added.
+- Hosted run `47623575372`: 81/81 tests pass, zero skips; cold Docker sample 20.659 s. Fixed the subsequent readiness-probe startup reset (VG-012), added bounded-retry regressions, and pinned PostgreSQL to its observed image digest. Stack verification rerun pending. No optional features added.
 
 Dates are IST. This log records observed work, not planned features. Current local workspace
 contains uncommitted updates ahead of prior remote SHA `83da2686` because local `.git` is

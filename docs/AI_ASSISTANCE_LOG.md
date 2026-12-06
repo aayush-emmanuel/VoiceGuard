@@ -29,3 +29,6 @@ Placing `vapi_end_of_call_fixture.json` under `datasets/samples/` broke `scripts
 
 ### 5. Missing container asset (VG-011)
 The AI-generated Dockerfile omitted the existing review packet while the API read it. Local source-tree tests passed because the file existed there. Release inspection identified this packaging mismatch; the Dockerfile now copies the specific packet, and `scripts/verify_stack.py` checks the actual container endpoint plus durable ingestion and worker completion. Hosted verification remains pending.
+
+### 6. Readiness probe startup race (VG-012, Codex release session)
+The new AI-authored container verification script retried URL errors/timeouts but not ConnectionResetError. Hosted run `47623575372` exposed the omission after the full 81-test suite and 20.659-second Docker sample had passed. Added bounded connection-reset retry and tests for recovery and hard-deadline failure; all substantive acceptance expectations remain unchanged.

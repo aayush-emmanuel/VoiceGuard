@@ -1,6 +1,6 @@
 # Benchmarks and quantitative performance
 
-## 1. Local measured throughput & latency (in-process engine/model)
+## 1. Historical local throughput & latency (in-process engine/model)
 
 Environment: Windows 11 (`Windows-11-10.0.26300-SP0`), Python `3.13.1`, 16 logical CPUs,
 policy bundle `0.4.0` (`9e57a470...`), semantic model `1.1.0` (`01f50351...`),
@@ -14,6 +14,8 @@ seed `20261206` (`scripts/benchmark.py --counts 1000 10000`, `benchmarks/engine-
 | Hybrid after score-cache (`10k`) | 10,000 | 11.0329 | 906.38 | 0.9350 | 1.5378 | 1.7499 | 0.372 |
 
 - **Optimization impact (`10k` hybrid):** Per-audit utterance score caching raised single-process throughput from `327.65` to `906.38 calls/s` (`2.77x`) and lowered P99 latency from `6.89 ms` to `1.75 ms` (`3.94x`).
+
+Sections 1–2 are retained measurements from earlier model weights, not a new benchmark of the final release artifact. The semantic evaluation below matches the released inference-text hash `253d943eceddeaa750887c8cdd407b48174e8cf45d7d0295e19e3d3e0488d708`.
 
 ## 2. Staged HTTP + worker pipeline load (`scripts/load_benchmark.py`)
 

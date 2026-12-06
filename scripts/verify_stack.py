@@ -18,16 +18,21 @@ def request(path, body=None):
         return json.load(response)
 
 
-def main():
+def wait_ready():
     deadline = time.monotonic() + 60
     while True:
         try:
             assert request('/health/ready')['status'] == 'ready'
             break
-        except (URLError, TimeoutError):
+        except (URLError, TimeoutError, ConnectionError):
             if time.monotonic() >= deadline:
                 raise
             time.sleep(1)
+
+
+def main():
+    wait_ready()
+    deadline = time.monotonic() + 60
     expected_packet = json.loads((ROOT / 'datasets/evaluation/human_review_packet.json').read_text())
     assert request('/api/v1/review-packet') == expected_packet, 'Container review asset differs/missing'
     call = json.loads((ROOT / 'datasets/samples/credential_request.json').read_text())

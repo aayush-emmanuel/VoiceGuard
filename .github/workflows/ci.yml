@@ -8,7 +8,7 @@ jobs:
     timeout-minutes: 12
     services:
       postgres:
-        image: postgres:16.6-bookworm
+        image: postgres:16.6-bookworm@sha256:557fea37a744d5f4c8faab304b0a90858b53ab119735a88c131fd19dab802f36
         env:
           POSTGRES_USER: voiceguard
           POSTGRES_PASSWORD: voiceguard-ci-password
@@ -16,7 +16,7 @@ jobs:
         ports:
           - 5432:5432
         options: >-
-          --health-cmd pg_isready
+          --health-cmd "pg_isready -U voiceguard -d voiceguard_test"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10

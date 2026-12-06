@@ -51,3 +51,6 @@ Status: fix implemented; hosted verification pending. Cause: Dockerfile copied s
 
 ### Release verification — 2026-12-06
 GitHub connector now confirms public repository access with push permission; ordinary clone preserves remote history. ENV-003/004 publication blockers are resolved for this Codex session, not retroactively for earlier sessions. Local tests: 81 discovered, 71 passed, 10 skipped (1.918 s). Docker/PostgreSQL still absent locally (ENV-006); hosted CI is required and now rejects skipped tests and enforces a 180-second Docker sample deadline.
+
+### VG-012 — Release readiness probe missed startup connection resets
+Status: fix implemented; hosted rerun pending. CI run `47623575372` passed all 81 tests (2.329 s; zero skips), including all 10 PostgreSQL tests, and cold Docker sample execution (20.659 s). Its subsequent stack verification failed with `ConnectionResetError` before API startup completed. Cause: the new AI-authored probe retried URLError/timeouts but omitted ConnectionError. Fix: retry this transient exception within the same 60-second bound; regression tests verify successful recovery and deadline failure without suppressing substantive API/audit assertions. PostgreSQL image is now pinned to the digest actually pulled in this run.
