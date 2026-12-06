@@ -63,7 +63,7 @@ docker compose --profile stack up --build
 ## Verification & Benchmarks
 
 ```sh
-python -m unittest discover -s tests -v       # 81 tests (71 local pass; 10 PostgreSQL tests run in CI)
+python -m unittest discover -s tests -v       # 83 tests; all pass in hosted CI, including 10 PostgreSQL tests
 python scripts/evaluate.py --count 80         # 80/80 deterministic regression scenarios
 python scripts/evaluate_semantics.py          # 46 val / 36 legacy heldout / 24 fresh heldout_v2 report
 python scripts/import_corpora.py --count 50   # 100 ABCD + Taskmaster-2 dialogues (0 false PASS)
@@ -80,6 +80,6 @@ Historical local performance baselines (Windows 11, Python `3.13.1`, `16` CPUs; 
 - **Policies:** RBI NBFC Responsible Business Conduct Directions (Nov 2025, updated Jul 2026, §100) for `RBI-001`–`005`; fictional internal security policies for `INT-001`–`005` and `AI-001`–`002`. See [docs/POLICY_SOURCES.md](docs/POLICY_SOURCES.md).
 - **Data:** `211` dev / `46` val / `36` legacy held-out / `24` fresh `heldout_v2` English rows (`human_reviewed_count = 0`; blinded review form at `/review`); pinned `ABCD` (`MIT`) and `Taskmaster-2` (`CC-BY-4.0`) acquired to ignored `datasets/raw/` as out-of-domain robustness inputs only. See [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
 - **Security:** `TrustedContext` never accepted from public JSON; `redact_text` masks credentials/PII while preserving dates and monetary figures (`VG-009`); dashboard uses safe `textContent` rendering.
-- **Limitations:** `10` PostgreSQL tests in `tests/test_postgres.py` are skipped locally (Docker/PostgreSQL absent on host); UI visually verified via headless Edge screenshots (`docs/screenshots/`) without interactive Playwright/Chrome clicks; no live Vapi call executed; full PostgreSQL load throughput remains unmeasured.
+- **Limitations:** All 83 tests pass in hosted CI; the 10 PostgreSQL tests still require a database when run locally; UI visually verified via headless Edge screenshots (`docs/screenshots/`) without interactive Playwright/Chrome clicks; no live Vapi call executed; full PostgreSQL load throughput remains unmeasured.
 
 [Quickstart](docs/QUICKSTART.md) | [Developer onboarding](docs/DEVELOPER_ONBOARDING.md) | [Interview prep](docs/INTERVIEW_PREPARATION.md) | [Presentation script](docs/PRESENTATION_SCRIPT.md) | [Changelog](CHANGELOG.md) | [Issues & fixes](docs/ISSUES_AND_FIXES.md) | [Release checklist](docs/RELEASE_CHECKLIST.md)

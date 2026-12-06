@@ -1,31 +1,12 @@
-# GitHub & Release Publication Status
+# GitHub publication
 
-Verified repository: https://github.com/aayush-emmanuel/VoiceGuard
-Owner authenticated as `aayush-emmanuel`.
-Last verified remote `HEAD` / `refs/heads/main` (via `git ls-remote` 2026-12-06 IST):
-`83da2686b3d56487f25434d99331d0df46ee2667`
+Public repository: https://github.com/aayush-emmanuel/VoiceGuard
 
-## Current Session Blocker (`ENV-003`)
-- Local `.git` metadata does not exist in `d:\Study\YUBI Assesment` (prohibited by prior workspace policy; preserved per `AGENTS.md`).
-- Windows Credential Manager holds no GitHub credentials (`cmdkey /list`), and this Antigravity session has no GitHub connector tool.
-- Therefore, workspace changes implemented after `83da2686b3d56487f25434d99331d0df46ee2667` are **NOT yet pushed to GitHub**.
+The Codex GitHub connector verified repository access and push permission. Ordinary Git cloned the existing history into `D:/Study/VoiceGuard-release-20261206`; direct CLI push lacked credentials, so authorized GitHub Git-data tools published parent-linked commits without force updates.
 
-## Portable Release Bundle & Recovery Procedure
-A clean source-only release bundle (excluding `.venv`, `.uv-cache`, `datasets/raw`, `datasets/generated`, `*.pdf`, `__pycache__`) and exact manifests relative to `83da2686` are generated at:
-- `dist/voiceguard-source-release.zip`
-- `dist/RELEASE_MANIFEST.json` (SHA-256 of every packaged file)
-- `dist/CHANGE_MANIFEST.json` (added/modified/deleted files vs `83da2686`)
+- Original upstream: `83da2686b3d56487f25434d99331d0df46ee2667`.
+- Verified implementation: `686c39d74cbeca7fd78cd987ef9a3add5509e609` on `release/verification-20261206`.
+- [Successful implementation CI](https://github.com/aayush-emmanuel/VoiceGuard/actions/runs/47623783609): 83 tests, zero skips; Docker sample build/run 28.270 s; real container stack acceptance passed.
+- Final publication is a documentation-only descendant. Obtain its exact frozen SHA from the final handoff and verify it with `git ls-remote origin refs/heads/main`. Do not confuse the implementation SHA in SUBMISSION.md with the final documentation freeze SHA: a tracked file cannot contain its own commit hash.
 
-To publish safely from an authorized Git environment:
-```sh
-git clone https://github.com/aayush-emmanuel/VoiceGuard.git voiceguard-publish
-cd voiceguard-publish
-# Extract dist/voiceguard-source-release.zip over the working tree (preserving .git)
-git status
-git diff
-git add -A
-git commit -m "feat: add 6-policy semantic model, corpora, API/Vapi/UI, benchmarks and release docs"
-git push origin main
-git rev-parse HEAD
-```
-Verify hosted GitHub Actions (`Offline core and PostgreSQL CI`) passes all `78` tests (including `test_postgres.py` against `postgres:16.6-bookworm`) and Docker Compose before recording the final frozen SHA in external submission channels.
+The original release archive remains preserved locally under `dist/`; its 108-file checksum is recorded in PROGRESS.md. The assignment PDF, raw external corpora, environment files and local caches are excluded from publication. No history was replaced and no campus submission was made.

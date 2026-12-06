@@ -1,28 +1,25 @@
 # Current progress — 2026-12-06 IST
 
 ## Current phase
+Release implementation verified at `686c39d74cbeca7fd78cd987ef9a3add5509e609`. Final publication adds documentation only; the exact final frozen SHA is provided separately after remote verification. No campus form has been submitted.
 
-Final Release Candidate ready for user review and GitHub publication.
-Local `.git` metadata and GitHub credentials/tokens are absent in this session (`ENV-003`), so remote `main` remains at `83da2686b3d56487f25434d99331d0df46ee2667`. The complete verified release archive and manifests are stored in `dist/`.
+## Verified evidence
+- Original 108-file archive: SHA-256 `97faf28df00ceb345e8ffec23a86f6dc939488ecc57ba14678f0c24f323385a0`. All entries matched the manifest and original workspace; an ordinary clone preserved upstream history from `83da2686b3d56487f25434d99331d0df46ee2667`.
+- [Hosted CI](https://github.com/aayush-emmanuel/VoiceGuard/actions/runs/47623783609), job `146000528274`: **83 tests passed in 3.357 s, zero skips**, including all 10 real PostgreSQL tests and two startup-retry regressions.
+- Cold `docker compose up --build --abort-on-container-exit --exit-code-from scaffold`: **28.270 seconds**, including image build, pinned package installation and four completed offline sample audits; fresh Ubuntu 24.04 hosted runner, Python 3.13.1. This is a measured runner result, not a universal network-speed guarantee.
+- Actual Compose API/PostgreSQL/worker check passed: durable ingestion, duplicate replay, completed credential-request VIOLATION, and exact review-packet response.
+- 80/80 deterministic regression, semantic evaluation and API/Vapi fixture demonstration passed in the same run. Semantic report matches model inference-text SHA-256 `253d943eceddeaa750887c8cdd407b48174e8cf45d7d0295e19e3d3e0488d708`.
+- Local baseline: 71 passed / 10 PostgreSQL skipped in 1.918 s; two new release tests passed separately. Local four-sample runner: 0.1912 s wall-clock. `uv lock --check --offline` passed (28 resolved packages).
+- Publication file-list and credential-pattern inspection found no private PDF, raw corpus, environment file, cache, or real credential pattern. Synthetic fixture credentials and explicit local demo defaults are retained; demo port is loopback-only.
 
-## Completed and verified
+## Release fixes
+VG-011: Docker omitted the existing review packet; copy it and verify the live endpoint.
+VG-012: the new CI readiness probe missed startup connection resets; bounded retry and independent recovery/deadline regressions now pass. PostgreSQL uses its observed image digest. No new product features were added.
 
-- Installed all `27` locked dependencies from `uv.lock` into `.venv`.
-- Acquired pinned `ABCD v1.1` (`2bdf53ac...`) and `Taskmaster-2` (`0a042e56...`) into ignored `datasets/raw/`; normalized `100` external dialogues (`0` false `PASS`).
-- Semantic model `1.1.0` (`211` dev, `46` val, `36` legacy `heldout`, `24` fresh `heldout_v2`; `0` human-reviewed labels) with validation-margin tie-breaking (`VG-010`).
-- Added 7 guided offline demo scenarios (`src/voiceguard/demo_scenarios.py`), duplicate idempotency tester, verdict legend, blinded human review UI (`/review`, `frontend/review.html`), and `scripts/evaluate_human.py`.
-- Visually verified rendered UI via headless Edge (`docs/screenshots/{dashboard_overview,blinded_review,dashboard_mobile}.png`) + DOM/XSS static checks.
-- Added `test_demo_mode_disabled_by_default_and_auth_enforced` (`403` when `VOICEGUARD_DEMO=0`, `401` unauthenticated, `422` forged `trusted_context`).
-- Wrote `docs/QUICKSTART.md`, `docs/DEVELOPER_ONBOARDING.md`, `docs/INTERVIEW_PREPARATION.md`, `docs/PRESENTATION_SCRIPT.md`, `docs/RELEASE_CHECKLIST.md`, `docs/TECHNICAL_DEFENSE.md`, `docs/DEMO_GUIDE.md`, finalized `README.md` and `SUBMISSION.md` (`<= 800` words).
+## Limitations and honest scope
+Human-reviewed labels: **0**. AI authored essentially all implementation, tests and documentation. English semantic false negatives remain; newer held-out threat F1 is 0.5000. Historical engine/in-memory throughput is retained with its original model/environment provenance, not presented as a final PostgreSQL load benchmark. Full PostgreSQL throughput, interactive browser automation and live Vapi voice calls remain unverified. Paid providers and model downloads are absent from default runtime.
 
-## Verification results
-
-- `unittest`: `81` tests discovered, `71` passed (`10` `test_postgres.py` skipped locally without `DATABASE_URL`).
-- `scripts/run.py`: `0.197 s` wall-clock (`uv run --frozen --offline`: `0.233 s`); `80/80` deterministic regression; `100/100` external robustness; `scripts/demo_api.py` passed.
-- Engine & loopback load benchmarks (`docs/BENCHMARKS.md`): `1,673 calls/s` deterministic, `906.38 calls/s` hybrid, `110.10 audits/s` loopback HTTP+worker (in-memory harness).
-
-## Remaining manual tasks & blockers
-
-- Push `dist/voiceguard-source-release.zip` contents to `https://github.com/aayush-emmanuel/VoiceGuard` from an authorized Git environment (`ENV-003`) and verify GitHub Actions CI executes all `80` tests (including real PostgreSQL) and Docker Compose cold build.
-- Optionally annotate `datasets/evaluation/human_review_packet.json` via `/review` and run `scripts/evaluate_human.py`.
-- Confirm candidate name, roll number, and final frozen commit SHA in `SUBMISSION.md` / external submission form before 5:00 PM IST.
+## Submission and freeze
+Aayush Emmanuel | VIT Bhopal University | 23BEY10071.
+Problem 4 — AI Voice Agent Safety & Invariant Verification.
+The PDF specifies Sunday 5:00 PM IST; 6 December 2026 is the working date. The user clarified that 1:00 PM was a preferred completion target, not a hard freeze, and authorized publication after it. The user handles the Google Form/coordinator submission. Do not push further changes after the final freeze without reconciling submission status and cutoff.

@@ -1,21 +1,18 @@
-# Release Checklist — VoiceGuard AI
+# Release checklist — 2026-12-06 IST
 
-Verified 2026-12-06 IST against local workspace and upstream SHA `83da2686b3d56487f25434d99331d0df46ee2667`.
+Implementation `686c39d74cbeca7fd78cd987ef9a3add5509e609`; [actual hosted evidence](https://github.com/aayush-emmanuel/VoiceGuard/actions/runs/47623783609). Final documentation freeze and remote SHA are verified separately in the release handoff.
 
-| Requirement | Status | Supporting Files | Actual Verification Evidence | Remaining Work |
-|---|---|---|---|---|
-| Required repository layout (`README.md`, `SUBMISSION.md`, `Dockerfile`, `src/`, `tests/`) | VERIFIED | `README.md`, `SUBMISSION.md`, `Dockerfile`, `src/voiceguard/`, `tests/` | All mandatory files present and inspected | None |
-| Strict dependency pinning & lockfile sync | VERIFIED | `pyproject.toml`, `uv.lock`, `requirements.lock` | `uv lock --check --offline --cache-dir .uv-cache` resolved `28` packages; `uv sync --frozen` installed `27` packages | Verify Docker image build in CI |
-| Default offline one-command execution (< 3 min) | VERIFIED | `scripts/run.py`, `Makefile`, `Dockerfile` | `python scripts/run.py` completes 4-sample audit in ~`0.05 s` internal / <`1 s` wall-clock | Measure updated Docker Compose cold build in CI |
-| Canonical contracts, hashes & trust boundary | VERIFIED | `src/voiceguard/contracts.py`, `references.py` | `23` contract/engine tests + `11` reference tests pass | None |
-| Deterministic & reference policy engine | VERIFIED | `src/voiceguard/engine.py`, `reference_checks.py`, `policies/baseline.json` (`0.4.0`) | `80/80` deterministic regression scenarios pass (`scripts/evaluate.py --count 80`) | None |
-| Offline semantic safety layer (6 policies) | VERIFIED (WITH LIMITATIONS) | `src/voiceguard/semantic.py`, `models/semantic.json` (`1.1.0`), `scripts/train_model.py`, `scripts/evaluate_semantics.py`, `scripts/evaluate_human.py` | `7` semantic tests pass; legacy `heldout` (`36`): `INT-001` `0.8571` (`0` FP), `RBI-002` `0.8571`, `RBI-003` `1.0`; fresh `heldout_v2` (`24`): `1.0` on `INT-001`/`RBI-003`/`AI-001`/`AI-002` (`0` human-reviewed labels) | Human annotation of `datasets/evaluation/human_review_packet.json` via `/review` |
-| External dialogue corpus acquisition & normalization | VERIFIED | `scripts/fetch_data.py`, `src/voiceguard/corpora.py`, `scripts/import_corpora.py`, `datasets/sources.json` | Pinned ABCD (`2bdf53ac...`) & Taskmaster-2 (`0a042e56...`) downloaded to ignored `datasets/raw/`; `100` calls normalized (`0` false `PASS`) | None |
-| Invariants (`INV-01`–`INV-12`, `COST-01`) & security/redaction | PARTIALLY IMPLEMENTED / VERIFIED | `tests/test_invariants.py`, `tests/test_bootstrap.py`, `tests/test_api.py`, `src/voiceguard/privacy.py` | `71/71` local tests pass (incl. demo-mode `403` guard & `VG-009` targeted redaction preserving dates/balances) | Verify `INV-06`/`09`/`10` DB concurrency tests in PostgreSQL CI |
-| FastAPI REST API, Guided Demo & Vapi fixture | VERIFIED (IN-MEMORY) | `src/voiceguard/api.py`, `demo_scenarios.py`, `vapi.py`, `tests/test_api.py`, `tests/test_vapi.py`, `datasets/fixtures/vapi_end_of_call_fixture.json` | `8` API tests (covering demo-mode `403` isolation, 7 guided demos, idempotent duplicate check, `/review`, `evaluate_human.py`) & `3` Vapi tests pass | Verify against live PostgreSQL in CI |
-| PostgreSQL persistence, `SKIP LOCKED` & worker recovery | IMPLEMENTED BUT UNVERIFIED | `src/voiceguard/storage.py`, `worker.py`, `migrations/001_initial.sql`, `tests/test_postgres.py`, `.github/workflows/ci.yml` | `10` tests in `tests/test_postgres.py` skipped locally (`DATABASE_URL` absent); `.github/workflows/ci.yml` configures `postgres:16.6-bookworm` | Execute hosted CI or local PostgreSQL |
-| End-to-end throughput & latency benchmarks | PARTIALLY IMPLEMENTED | `scripts/benchmark.py`, `scripts/load_benchmark.py`, `benchmarks/*.json`, `docs/BENCHMARKS.md` | `10k` deterministic `1,673 calls/s`, `10k` hybrid `906 calls/s` (`2.77x` speedup); `10k` loopback HTTP+worker `110.1 audits/s` (in-memory harness) | Measure full PostgreSQL pipeline latency in CI/Docker |
-| Frontend dashboard & blinded review UI | VERIFIED (VISUAL + STATIC) | `frontend/{index.html,app.js,review.html,docs.html,style.css}`, `docs/screenshots/`, `tests/test_api.py` | Headless Edge (`--headless=new`) verified rendering & mobile layout (`dashboard_overview.png`, `blinded_review.png`, `dashboard_mobile.png`); DOM/XSS parity & `node --check` pass | Interactive Playwright click-through (Chrome/Playwright absent on host) |
-| GitHub publication & frozen SHA | BLOCKED | `docs/GITHUB.md`, `dist/voiceguard-source-release.zip`, `dist/RELEASE_MANIFEST.json`, `dist/CHANGE_MANIFEST.json` | Remote `main` verified at `83da2686...`; local `.git` & GitHub credentials/CLI absent in session | User publishes via portable archive / authorized Git clone and verifies CI |
-| Technical report (`SUBMISSION.md`, <= 800 words) | VERIFIED (DRAFT METADATA) | `SUBMISSION.md` | Strict 8-section structure, measured numbers, word count `<= 800` | User confirms candidate name, roll number, and final frozen SHA |
-| Live Vapi sandbox voice call & external Gemini LLM | OPTIONAL | `src/voiceguard/config.py`, `vapi.py` | Intentionally disabled (`Settings` enforces offline mode, `0` external budget); Vapi covered via fixture | Optional post-challenge extension |
+| Assignment/release gate | Status and evidence |
+|---|---|
+| Required layout | VERIFIED: README, SUBMISSION, Dockerfile, src, tests present |
+| Reproducible dependencies | VERIFIED: frozen uv lock check, hash-required CI/container install, Python and PostgreSQL image digests pinned |
+| One command builds and evaluates samples within 3 minutes | VERIFIED on hosted Ubuntu runner: 28.270 s cold Docker build/run |
+| Automated invariant and adversarial verification | VERIFIED: 83 tests passed, zero skipped; all 10 PostgreSQL cases executed |
+| Real packaged API/queue/worker | VERIFIED: ingestion, replay, worker VIOLATION, review packet endpoint |
+| Dynamic evaluation | 80/80 generated deterministic regression; current semantic held-out report; statistical errors and 0 human-reviewed labels disclosed |
+| Quantitative scale | LIMITED: historical 10k engine/in-memory load baselines; no full PostgreSQL sustained-load claim |
+| Report | Eight required sections, under 800 words; confirmed candidate identity; essentially complete AI authorship and genuine defects disclosed |
+| Privacy and publication | Checked source-only manifest and credential patterns; private PDF/raw corpora/caches excluded; history preserved |
+| Final SHA and campus form | Exact final SHA supplied separately after main/CI verification; user submits form |
+
+Remaining limitations: English-only fallible classifier, no independently human-reviewed labels, no interactive browser test or live voice call, no production certification. These are not hidden by PASS labels or throughput estimates. No optional integrations are required for the default offline run.

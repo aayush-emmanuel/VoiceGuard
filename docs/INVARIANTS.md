@@ -1,5 +1,7 @@
 # Invariants and verification mapping
 
+Release verification: [hosted run 47623783609](https://github.com/aayush-emmanuel/VoiceGuard/actions/runs/47623783609) passed all 83 tests with zero skips, including every PostgreSQL test named below. The historical local-only/skipped annotations in the mapping describe the earlier Windows checkpoint and are superseded by this hosted execution.
+
 Guarantees apply to verified software behavior and trusted reference snapshots; they do not claim exhaustive natural-language compliance.
 
 | ID | Required invariant | Executable test coverage | Execution status |
