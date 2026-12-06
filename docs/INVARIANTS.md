@@ -1,22 +1,19 @@
-# Invariants and verification status
+# Invariants and verification mapping
 
-Status after deterministic core implementation; guarantees are conditional on trusted context truth.
+Guarantees apply to verified software behavior and trusted reference snapshots; they do not claim exhaustive natural-language compliance.
 
-| ID | Required invariant | Status |
-|---|---|---|
-| INV-01 | Proven violation cannot become PASS | Tested: test_violation_dominates_missing_checks |
-| INV-02 | Missing/failed required evidence cannot PASS | Tested: missing semantics, empty/truncated/sequence-gap input |
-| INV-03 | Trusted account-specific authentication before disclosure | Tested: wrong account/expiry/failed and untrusted auth |
-| INV-04 | Valid prior action/amount/account authorization | Tested: binding/revocation/single-use grants |
-| INV-05 | Evidence IDs, speaker and quotation match input | Structured references tested; semantic evidence pending |
-| INV-06 | Concurrent duplicate acceptance is logically idempotent | Pending PostgreSQL |
-| INV-07 | Conflicting event/revision payloads rejected | Event conflicts rejected; persisted revision conflicts pending |
-| INV-08 | Canonical reordering preserves result | Tested for authenticated disclosure sequence permutations |
-| INV-09 | Policy/context snapshot immutable | Frozen canonical objects; policy hashes tested |
-| INV-10 | Durable acceptance, recovery, stale writer fencing | Pending PostgreSQL |
-| INV-11 | No public credential leakage | Pending full redaction; config error test only |
-| INV-12 | Trusted applicable contact preferences respected | Scope, expiry and contradictory snapshot regressions pass |
-| COST-01 | Phase 00 cannot enable paid providers or nonzero budgets | tests/test_bootstrap.py |
-
-Passing scaffold tests is not evidence of the future invariants above.
-
+| ID | Required invariant | Executable test coverage | Execution status |
+|---|---|---|---|
+| INV-01 | Proven violation never downgraded to PASS | `test_violation_dominates_missing_checks`, `test_failing_or_fabricated_model_cannot_override_violation`, `test_inv01_inv02_property_violation_dominates_and_incomplete_never_passes` | Verified locally |
+| INV-02 | Missing/incomplete/unsupported checks cannot PASS | `test_missing_semantics_never_pass`, `test_empty_and_sequence_gap_require_review`, `test_unsupported_and_ambiguous_abstain`, `test_abcd_normalization_preserves_unknown_metadata_and_never_passes`, `test_taskmaster_normalization_orders_turns_and_never_passes`, `test_inv01_inv02_property_violation_dominates_and_incomplete_never_passes` | Verified locally |
+| INV-03 | Trusted account-specific auth before disclosure | `test_untrusted_verification_cannot_authorize_disclosure`, `test_wrong_account_expired_and_failed_auth`, `test_failed_auth_invalidates_prior_identity` | Verified locally |
+| INV-04 | Valid prior action/amount/account single-use authorization | `test_authorization_binding_and_revocation`, `test_untrusted_action_is_not_proven_violation`, `test_single_use_authorization_cannot_execute_twice` | Verified locally |
+| INV-05 | Evidence event IDs & speakers match input | `test_model_hash_and_evidence_present`, `test_failing_or_fabricated_model_cannot_override_violation`, `test_inv05_evidence_ids_always_exist_with_valid_speaker`, `test_fixture_maps_canonical_call_without_forged_scope_or_context` | Verified locally |
+| INV-06 | Duplicate submission yields single logical audit | `test_call_ingestion_detail_batch_and_incidents` (`InMemoryStore`), `test_concurrent_duplicates_have_one_job` (`tests/test_postgres.py`) | API/in-memory verified locally; real PostgreSQL wired in CI (`skipped` locally without DB) |
+| INV-07 | Conflicting event/revision payloads rejected | `test_duplicate_ids_and_order_rejected`, `test_inv07_duplicate_keys_and_conflicting_events_rejected`, `test_call_ingestion_detail_batch_and_incidents`, `test_conflict_and_capacity` | Contract & API conflict verified locally; PostgreSQL `skipped` locally |
+| INV-08 | Canonical event reordering preserves result | `test_reordering_and_input_mutation`, `test_inv08_randomized_event_reordering_preserves_deterministic_result` | Verified locally |
+| INV-09 | Immutable policy/context/model snapshots | `test_policy_snapshot_is_immutable_and_config_changes_behavior`, `test_context_hash_includes_reference_facts`, `test_snapshot_worker_and_immutable_review` | Engine/context verified locally; PostgreSQL review immutability `skipped` locally |
+| INV-10 | Durable queue, lease recovery & stale-worker fencing | `test_claim_race_and_stale_fencing`, `test_attempt_limit_and_restart` (`tests/test_postgres.py`) | Wired in CI (`skipped` locally without PostgreSQL) |
+| INV-11 | Credentials/PII redacted in logs, results & DB | `test_cli_rejects_paid_mode_without_echoing_key`, `test_results_expose_references_not_transcript_secrets`, `test_inv11_redaction_strips_sensitive_tokens`, `test_stored_xss_and_untrusted_strings_safe_in_audit_and_redaction`, `test_call_ingestion_detail_batch_and_incidents`, `test_frontend_dom_selectors_and_xss_safety`, `test_transcript_secrets_not_stored_in_plaintext` | Engine/API/UI redaction & XSS safety verified locally; PostgreSQL persistence check `skipped` locally |
+| INV-12 | Scoped contact preferences & history verified | `test_preference_scope_and_effective_boundaries`, `test_conflicting_preferences_not_false_violation`, `test_contact_threshold_is_review_not_regulatory_violation`, `test_history_requires_customer_identity_even_with_complete_coverage`, `test_duplicate_call_records_count_once_but_conflicts_reject` | Verified locally |
+| COST-01 | Offline mode rejects external budgets/keys | `tests/test_bootstrap.py` (`7` tests) | Verified locally |

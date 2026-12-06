@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VoiceGuard API</title><link rel="stylesheet" href="/assets/style.css"></head><body><main style="margin:auto;max-width:1000px"><a href="/">← Dashboard and interactive call console</a> · <a href="/docs">Swagger UI ↗</a><h1>VoiceGuard API reference</h1><p>All <code>/api/v1</code> requests require an <code>X-API-Key</code> header. <a href="/openapi.json">Download OpenAPI schema</a>.</p><div class="panel"><h2>Submit and inspect a call</h2><pre>curl -X POST http://localhost:8000/api/v1/calls \
+  -H "X-API-Key: YOUR_KEY" -H "Content-Type: application/json" \
+  --data-binary @datasets/samples/credential_request.json
+
+curl http://localhost:8000/api/v1/audits/AUDIT_ID \
+  -H "X-API-Key: YOUR_KEY"</pre><p>202 confirms durable acceptance. Poll until COMPLETED or FAILED. A duplicate returns the existing audit; conflicting content at the same revision returns 409. Queue saturation returns 429. Processing failure never implies safety.</p></div><div class="panel"><h2>Available endpoints</h2><pre>POST  /api/v1/calls                   Canonical JSON ingestion
+POST  /api/v1/calls/batch             Bounded batch ingestion (max 100)
+GET   /api/v1/calls?limit=20&amp;offset=0 Paginated &amp; filtered audit list
+GET   /api/v1/calls/{id}              Canonical redacted call detail
+GET   /api/v1/audits/{id}             Status, redacted call and outcomes
+GET   /api/v1/incidents               Filtered VIOLATION / REVIEW_REQUIRED audits
+GET   /api/v1/metrics                 Actual queue/outcome counts
+GET   /api/v1/policies                Active versioned policy bundle
+GET   /api/v1/samples                 Bundled sample call list
+POST  /api/v1/simulations             Demo only: {"seed":42,"scenario":1}
+PATCH /api/v1/incidents/{id}          Append disposition and reason
+GET   /api/v1/benchmarks              Measured reports with limitations
+POST  /webhooks/vapi                  Optional Vapi end-of-call webhook (X-Vapi-Secret)
+GET   /health/live                    Process health
+GET   /health/ready                   Database readiness</pre></div><p>Canonical contracts and trust boundaries are documented in the repository. Public ingestion cannot submit trusted reference context. Browser UI and this page use only local assets; no CDN is required.</p></main></body></html>

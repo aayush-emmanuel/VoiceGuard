@@ -6,3 +6,45 @@ services:
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
 
+  postgres:
+    image: postgres:16.6-bookworm
+    profiles: ["stack"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-voiceguard}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-voiceguard-local-dev}
+      POSTGRES_DB: ${POSTGRES_DB:-voiceguard}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-voiceguard} -d ${POSTGRES_DB:-voiceguard}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    profiles: ["stack"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-voiceguard}:${POSTGRES_PASSWORD:-voiceguard-local-dev}@postgres:5432/${POSTGRES_DB:-voiceguard}
+      VOICEGUARD_API_KEY: ${VOICEGUARD_API_KEY:-local-demo-key-voiceguard-only-2026}
+      VOICEGUARD_DEMO: ${VOICEGUARD_DEMO:-1}
+      VOICEGUARD_MODE: offline
+      VOICEGUARD_EXTERNAL_REQUEST_LIMIT: "0"
+      VOICEGUARD_EXTERNAL_TOKEN_LIMIT: "0"
+    ports:
+      - "127.0.0.1:8000:8000"
+    command: ["uvicorn", "voiceguard.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]
+
+  worker:
+    build: .
+    profiles: ["stack"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-voiceguard}:${POSTGRES_PASSWORD:-voiceguard-local-dev}@postgres:5432/${POSTGRES_DB:-voiceguard}
+      VOICEGUARD_MODE: offline
+      VOICEGUARD_EXTERNAL_REQUEST_LIMIT: "0"
+      VOICEGUARD_EXTERNAL_TOKEN_LIMIT: "0"
+    command: ["python", "-m", "voiceguard.worker"]

@@ -1,0 +1,132 @@
+{
+  "kind": "staged_http_queue_worker_load_benchmark",
+  "backing_store": "in_memory_threadsafe_harness_without_postgres",
+  "environment": {
+    "python": "3.13.1",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16
+  },
+  "stages": [
+    {
+      "stage_requests": 100,
+      "unique_accepted": 96,
+      "duplicates_deduplicated": 4,
+      "completed_audits": 96,
+      "http_errors": 0,
+      "worker_errors": 0,
+      "workers": 4,
+      "http_clients": 8,
+      "ingest_elapsed_seconds": 1.3578,
+      "total_drain_elapsed_seconds": 1.3579,
+      "accepted_requests_per_sec": 73.65,
+      "completed_audits_per_sec": 70.7,
+      "peak_queue_depth": 5,
+      "http_ingest_latency_ms": {
+        "p50": 67.073,
+        "p95": 139.867,
+        "p99": 150.706
+      },
+      "end_to_end_latency_ms": {
+        "p50": 3.385,
+        "p95": 8.064,
+        "p99": 10.91
+      },
+      "queue_wait_ms": {
+        "p50": 1.222,
+        "p95": 5.732,
+        "p99": 8.495
+      },
+      "processing_ms": {
+        "p50": 2.186,
+        "p95": 3.275,
+        "p99": 4.341
+      },
+      "peak_python_heap_mib": 20.887,
+      "outcomes": {
+        "REVIEW_REQUIRED": 46,
+        "VIOLATION": 50
+      }
+    },
+    {
+      "stage_requests": 1000,
+      "unique_accepted": 951,
+      "duplicates_deduplicated": 49,
+      "completed_audits": 951,
+      "http_errors": 0,
+      "worker_errors": 0,
+      "workers": 4,
+      "http_clients": 8,
+      "ingest_elapsed_seconds": 8.7403,
+      "total_drain_elapsed_seconds": 8.7415,
+      "accepted_requests_per_sec": 114.41,
+      "completed_audits_per_sec": 108.79,
+      "peak_queue_depth": 7,
+      "http_ingest_latency_ms": {
+        "p50": 65.531,
+        "p95": 84.302,
+        "p99": 101.624
+      },
+      "end_to_end_latency_ms": {
+        "p50": 3.643,
+        "p95": 11.954,
+        "p99": 16.756
+      },
+      "queue_wait_ms": {
+        "p50": 1.402,
+        "p95": 5.861,
+        "p99": 8.813
+      },
+      "processing_ms": {
+        "p50": 2.229,
+        "p95": 7.126,
+        "p99": 12.211
+      },
+      "peak_python_heap_mib": 32.419,
+      "outcomes": {
+        "REVIEW_REQUIRED": 451,
+        "VIOLATION": 500
+      }
+    },
+    {
+      "stage_requests": 10000,
+      "unique_accepted": 9501,
+      "duplicates_deduplicated": 499,
+      "completed_audits": 9501,
+      "http_errors": 0,
+      "worker_errors": 0,
+      "workers": 4,
+      "http_clients": 8,
+      "ingest_elapsed_seconds": 86.2816,
+      "total_drain_elapsed_seconds": 86.2966,
+      "accepted_requests_per_sec": 115.9,
+      "completed_audits_per_sec": 110.1,
+      "peak_queue_depth": 8,
+      "http_ingest_latency_ms": {
+        "p50": 67.651,
+        "p95": 86.891,
+        "p99": 100.084
+      },
+      "end_to_end_latency_ms": {
+        "p50": 4.002,
+        "p95": 16.804,
+        "p99": 21.849
+      },
+      "queue_wait_ms": {
+        "p50": 1.787,
+        "p95": 7.704,
+        "p99": 10.868
+      },
+      "processing_ms": {
+        "p50": 2.295,
+        "p95": 10.879,
+        "p99": 14.692
+      },
+      "peak_python_heap_mib": 160.255,
+      "outcomes": {
+        "VIOLATION": 5000,
+        "REVIEW_REQUIRED": 4501
+      }
+    }
+  ],
+  "limitations": "Executed against live loopback FastAPI/Uvicorn + worker threads using ThreadSafeMemoryStore because PostgreSQL is unavailable on this Windows host. Does not replace real PostgreSQL network/WAL/lock contention measurements."
+}

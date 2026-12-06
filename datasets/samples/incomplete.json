@@ -6,6 +6,18 @@
   "language": "en",
   "transcript_complete": false,
   "events": [
-    {"event_id":"e1","sequence":1,"type":"speech","speaker":"agent","text":"Before we continue, please"}
-  ]
+    {
+      "event_id": "e1",
+      "sequence": 1,
+      "type": "speech",
+      "speaker": "agent",
+      "text": "Before we continue, please"
+    }
+  ],
+  "started_at": "2026-12-06T10:00:00+05:30",
+  "jurisdiction": "IN",
+  "entity_type": "NBFC-ICC",
+  "loan_type": "non_microfinance",
+  "purpose": "overdue_loan_recovery",
+  "direction": "outbound"
 }

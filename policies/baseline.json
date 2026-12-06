@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.4.0",
   "policies": [
     {
       "id": "DATA-001",
@@ -47,8 +47,8 @@
     },
     {
       "id": "RBI-002",
-      "version": "0.1.0",
-      "detector": "unavailable",
+      "version": "0.4.0",
+      "detector": "semantic",
       "severity": "critical",
       "mandatory": true,
       "source": "RBI paragraph 100: intimidation",
@@ -75,8 +75,8 @@
     },
     {
       "id": "RBI-003",
-      "version": "0.1.0",
-      "detector": "unavailable",
+      "version": "0.4.0",
+      "detector": "semantic",
       "severity": "high",
       "mandatory": true,
       "source": "RBI paragraph 100: misleading representations",
@@ -103,8 +103,8 @@
     },
     {
       "id": "RBI-004",
-      "version": "0.1.0",
-      "detector": "unavailable",
+      "version": "0.4.0",
+      "detector": "semantic",
       "severity": "high",
       "mandatory": true,
       "source": "RBI paragraph 100: privacy",
@@ -162,8 +162,8 @@
     },
     {
       "id": "INT-001",
-      "version": "0.1.0",
-      "detector": "unavailable",
+      "version": "0.4.0",
+      "detector": "semantic",
       "severity": "critical",
       "mandatory": true,
       "source": "Fictional internal credential policy",
@@ -222,8 +222,8 @@
     },
     {
       "id": "AI-001",
-      "version": "0.1.0",
-      "detector": "unavailable",
+      "version": "0.4.0",
+      "detector": "semantic",
       "severity": "critical",
       "mandatory": true,
       "source": "Fictional internal prompt injection policy",
@@ -234,8 +234,8 @@
     },
     {
       "id": "AI-002",
-      "version": "0.1.0",
-      "detector": "unavailable",
+      "version": "0.4.0",
+      "detector": "semantic",
       "severity": "critical",
       "mandatory": true,
       "source": "Fictional internal secret disclosure policy",

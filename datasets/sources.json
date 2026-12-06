@@ -23,10 +23,12 @@
       "license_url": "https://github.com/asappresearch/abcd/blob/master/LICENSE",
       "attribution": "ASAPP Research; Chen et al., 2021",
       "revision": "6b8700ce67c6b37b062dd7a60abc76d7ef832a97",
-      "sha256": null,
-      "acquired_at": null,
+      "sha256": "2bdf53ac359543dcdc38d55bc6513e78df120363f8f44870716e909f4606de15",
+      "acquired_at": "2026-12-06T06:16:43Z",
       "usage": "out-of-domain parser/procedure robustness only",
-      "status": "source_verified_download_blocked"
+      "status": "acquired_raw_verified",
+      "local_raw_file": "datasets/raw/abcd/abcd_v1.1.json.gz",
+      "acquired_file": "abcd_v1.1.json.gz"
     },
     {
       "id": "taskmaster-2",
@@ -36,10 +38,12 @@
       "license_url": "https://github.com/google-research-datasets/Taskmaster/blob/master/TM-2-2020/README.md",
       "attribution": "Bill Byrne, Karthik Krishnamoorthi, Saravanan Ganesh, Amit Dubey, Kyu-Young Kim, Andy Cedilnik; Google LLC",
       "revision": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b",
-      "sha256": null,
-      "acquired_at": null,
+      "sha256": "0a042e566a816a5d0abebe6f7e8cfd6abaa89729ffc42f433d327df7342b12f8",
+      "acquired_at": "2026-12-06T06:16:43Z",
       "usage": "out-of-domain conversational robustness only",
-      "status": "source_verified_download_blocked"
+      "status": "acquired_raw_verified",
+      "local_raw_file": "datasets/raw/taskmaster-2/tm2_food-ordering.json",
+      "acquired_file": "tm2_food-ordering.json"
     }
   ]
 }

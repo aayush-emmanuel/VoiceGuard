@@ -1,7 +1,6 @@
-# Architecture — Phase 00 decision record
+# Architecture — implemented release candidate
 
-The canonical specification remains ../plan.md. Current executable code includes strict contracts, a versioned registry and deterministic
-time/auth/authorization checks. The API/database/ML/UI below remain the build design.
+The canonical specification remains ../plan.md. Implemented modules include canonical dataclass contracts, deterministic/reference checks, JSON TF-IDF inference, FastAPI, psycopg PostgreSQL storage, a separate worker, and a vanilla HTML/CSS/JavaScript UI.
 
 ## Boundaries
 
@@ -17,7 +16,7 @@ time/auth/authorization checks. The API/database/ML/UI below remain the build de
    with complete applicable coverage. No coverage is not certification.
 6. Persist original audit separately from human review. API returns redacted evidence.
 
-Logical identity: source, call_id, revision, policy_snapshot_hash. Compare canonical
+Logical identity: source, call_id, revision, policy_snapshot_hash, model_hash. Compare canonical
 payload hashes on replay; conflicting duplicates are errors, not overwrites.
 At-least-once computation with idempotent persistence, not exactly-once execution.
 
@@ -35,9 +34,9 @@ measurements justify them. 100,000/day averages ~1.157 calls/s over 24h or ~2.78
 over a hypothetical 10h window. A 3x burst is ~8.33/s; these are estimates only.
 Measure full-pipeline throughput separately from engine-only speed.
 
-Selected future stack: FastAPI/Pydantic, PostgreSQL, SQLAlchemy/Alembic,
-word/character TF-IDF multilabel logistic regression, React/TypeScript/Vite.
-Add compatible locked dependencies only when that phase begins.
+Actual stack: FastAPI/Pydantic for API bodies, standard-library domain contracts,
+psycopg with an idempotent SQL migration, and scikit-learn training exported to
+JSON for standard-library inference. The UI requires no Node build.
 
 See adr/0001-offline-foundation.md for the actual initial implementation decision.
 

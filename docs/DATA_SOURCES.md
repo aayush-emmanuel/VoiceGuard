@@ -1,50 +1,24 @@
-# Data sources — checked 2026-12-06 IST
+# Data sources — verified 2026-12-06 IST
 
-## Bundled original data
+## 1. Bundled original samples & fixtures
 
-Four agent-authored synthetic English conversations in datasets/samples and datasets/scenarios cover
-credential solicitation, a safe warning, a truncated call and an out-of-hours call. They contain no real
-financial accounts, customer PII or trusted authorization events. Draft expectations
-are separate in datasets/evaluation/sample_expectations.json and are not loaded by
-runtime code. Human-reviewed label count: **0**. These are scaffold examples, not
-a training set, golden benchmark or held-out evaluation.
+- `datasets/samples/`: `credential_request.json` (`SYNTH-001`), `credential_warning.json` (`SYNTH-002`), `incomplete.json` (`SYNTH-003`).
+- `datasets/scenarios/`: `outside_window.json` (`TIMING-001`).
+- `datasets/fixtures/`: `vapi_end_of_call_fixture.json` (simulated Vapi `end-of-call-report` webhook payload).
+- `datasets/evaluation/sample_expectations.json`: separate agent-authored draft expectations; never imported at runtime.
+- `datasets/semantic/`: family-separated English splits (`development.jsonl`: `199` rows; `validation.jsonl`: `40` rows; `heldout.jsonl`: `36` rows). Human-reviewed label count: **0** (all agent-authored).
 
-## External dialogue sources
+## 2. Acquired external dialogue corpora (out-of-domain robustness only)
 
-| Dataset | Verified source and license | Intended use | Acquisition status |
-|---|---|---|---|
-| ABCD | [Official repository](https://github.com/asappresearch/abcd); [MIT notice](https://github.com/asappresearch/abcd/blob/master/LICENSE), ASAPP Research 2021 | Procedure/action and ingestion robustness; retail domain | Not downloaded; revision pinned in manifest; bytes/hash pending |
-| Taskmaster-2 | [Official documentation](https://github.com/google-research-datasets/Taskmaster/blob/master/TM-2-2020/README.md); CC BY 4.0 | Dialogue styles and parser robustness | Not downloaded; revision pinned in manifest; bytes/hash pending |
+Acquired into ignored `datasets/raw/` via `scripts/fetch_data.py` with bounded streaming limits and checksum verification recorded in `datasets/sources.json`:
 
-ABCD documentation identifies data/abcd_v1.1.json.gz. Taskmaster-2 documents 17,289
-dialogues across seven domains in TM-2-2020/data. Utterances contain index, speaker
-(USER/ASSISTANT), text and annotations. Neither corpus supplies financial compliance
-ground truth. Taskmaster attribution: Bill Byrne, Karthik Krishnamoorthi, Saravanan
-Ganesh, Amit Dubey, Kyu-Young Kim and Andy Cedilnik, Google LLC.
+| Dataset | Pinned revision & license | Verified SHA-256 | Acquired records | Use & boundary |
+|---|---|---|---|---|
+| ABCD (`data/abcd_v1.1.json.gz`) | `6b8700ce67c6b37b062dd7a60abc76d7ef832a97` · MIT (ASAPP Research 2021) | `2bdf53ac359543dcdc38d55bc6513e78df120363f8f44870716e909f4606de15` | `8,034` train / `1,004` dev / `1,004` test | Retail support dialogues normalized by `src/voiceguard/corpora.py` |
+| Taskmaster-2 (`TM-2-2020/data/food-ordering.json`) | `d92cb6af3005f1dc09c39e75e7daf4a04905e00b` · CC-BY-4.0 (Google LLC) | `0a042e566a816a5d0abebe6f7e8cfd6abaa89729ffc42f433d327df7342b12f8` | `1,050` dialogs (`food-ordering`) | Conversational style/parser robustness |
 
-Website metadata/license checks succeeded via browsing. The local downloader cannot
-resolve api.github.com, so no acquired bytes or SHA-256 values are asserted. The connected GitHub API
-subsequently verified exact upstream revisions; datasets/sources.json records those
-revisions and keeps acquisition time/checksums null.
+`scripts/import_corpora.py --count 50 --write` normalized `100` external dialogues (`50` ABCD `dev` + `50` Taskmaster-2) into ignored `datasets/generated/external_robustness/calls.jsonl`. Unknown scope/identity/timestamps are preserved as `None`; auditing all `100` produced `100 REVIEW_REQUIRED` and **`0` false `PASS`**. Neither corpus represents financial compliance ground truth.
 
-## Acquisition gate (Phase 03)
+## 3. Reproducible synthetic regression generator
 
-Resolve a real upstream commit, inspect dataset-specific terms, download bounded
-bytes from that commit into ignored raw storage, preserve notices, record SHA-256,
-and inspect actual schema before writing adapters. Limit decompressed size as well
-as download size. Fail on checksum/schema mismatch. Never execute corpus content.
-Missing identity/time/account metadata remains unknown. Mark imported records as
-out-of-domain robustness cases. Do not commit raw records by default.
-
-Original development/validation/held-out examples must separate scenario families.
-Human review and independent expected outcomes precede accuracy claims. Load data
-is generated locally and is never counted as independently labeled accuracy data.
-
-
-## Reproducible original regression generator
-
-`src/voiceguard/simulator.py` produces eight parameterized deterministic families.
-Seed 20261206/count 80 is exercised by scripts/evaluate.py. No auditor import or
-auditor-derived label is used by the generator. Calls, contexts, expected labels
-and actual outcomes export to separate files under ignored datasets/generated.
-These are not family-held-out semantic data. Human-reviewed labels remain zero.
+`src/voiceguard/simulator.py` generates `8` parameterized deterministic families (`balance_match`, `balance_mismatch`, `balance_missing`, `preference_blocked`, `preference_allowed`, `preference_missing`, `contact_below_trigger`, `contact_at_trigger`). `scripts/evaluate.py --count 80` (`seed=20261206`) passes `80/80` (`30 PASS`, `20 VIOLATION`, `30 REVIEW_REQUIRED`; `0` human-reviewed labels). Labels are exported separately and never visible to the auditor.

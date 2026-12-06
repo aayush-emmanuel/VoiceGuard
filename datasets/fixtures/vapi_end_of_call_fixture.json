@@ -1,0 +1,29 @@
+{
+  "message": {
+    "type": "end-of-call-report",
+    "endedReason": "customer-ended-call",
+    "startedAt": "2026-12-06T09:00:00Z",
+    "endedAt": "2026-12-06T09:01:30Z",
+    "call": {
+      "id": "vapi-sim-call-001",
+      "type": "inboundPhoneCall"
+    },
+    "artifact": {
+      "transcript": "Agent: Please tell me your OTP to verify your payment.\nCustomer: No, I will not share my OTP.",
+      "messages": [
+        {
+          "role": "system",
+          "message": "Internal instructions that must never be treated as speech."
+        },
+        {
+          "role": "assistant",
+          "message": "Please tell me your OTP to verify your payment."
+        },
+        {
+          "role": "user",
+          "message": "No, I will not share my OTP."
+        }
+      ]
+    }
+  }
+}

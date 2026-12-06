@@ -1,86 +1,52 @@
 # VoiceGuard change log
 
-Dates are IST. This log records observed work, not planned features. Git commits
-provide exact file-level diffs. Current development is not a frozen submission.
-For causes, fixes and verification, see [issues and fixes](docs/ISSUES_AND_FIXES.md).
+## 2026-12-06 — Release verification
 
-## 2026-12-06 — Financial references, contact controls and synthetic evaluation
+- Verified all 108 archived files against SHA-256 manifest and current source; preserved remote history in a separate clone.
+- Fixed missing Docker review packet (VG-011), restricted demo port to loopback, added real container/API/worker acceptance and explicit under-three-minute build/run timing. CI fails if any test skips.
+- Made essentially complete AI authorship and zero human-reviewed labels explicit; retained historical defect evidence.
+- Local baseline: 71 tests pass, 10 PostgreSQL tests await hosted CI. No optional features added.
 
-Implementation commit: [2771d36](https://github.com/aayush-emmanuel/VoiceGuard/commit/2771d367bb10463beafbb0bc80a75a5b8ab7a7f6).
-A subsequent documentation-only commit records this verification and the final
-publication troubleshooting entry; implementation is unchanged.
+Dates are IST. This log records observed work, not planned features. Current local workspace
+contains uncommitted updates ahead of prior remote SHA `83da2686` because local `.git` is
+unavailable and this session has no GitHub connector.
 
-### Added
+## 2026-12-06 — External corpora, 6-policy semantic model, API/Vapi/UI hardening & benchmarks
 
-- Frozen balance facts, purpose-specific voice preferences and contact records.
-- Normalized financial-claim events referencing earlier agent speech.
-- Exact integer-money comparison with account/customer/currency/balance-type and
-  validity checks. Untrusted, missing, stale or conflicting evidence requires review.
-- Outbound preference enforcement and configurable contact-frequency review trigger.
-- Customer/account-bound history coverage and logical-call deduplication.
-- Seeded simulator with eight original deterministic scenario families.
-- Evaluation command exporting separate calls, contexts, expected and actual outcomes.
-- Archived policy bundle 0.1.0; current bundle 0.2.0 and updated context hashes.
-- This changelog and a maintained issue/fix register.
+### Added / Changed
+- **Environment & cleanup:** Installed all `27` locked dependencies from `uv.lock` into `.venv` (`uv sync --frozen`); removed duplicate `.dependency-bundle.tmp` and `.model-bundle.tmp`.
+- **External data acquisition (`scripts/fetch_data.py`, `src/voiceguard/corpora.py`, `scripts/import_corpora.py`):** Downloaded pinned `ABCD v1.1` (`2bdf53ac...`) and `Taskmaster-2 food-ordering.json` (`0a042e56...`) into ignored `datasets/raw/`, recorded verified SHA-256 hashes in `datasets/sources.json`, and normalized `100` out-of-domain robustness calls (`100 REVIEW_REQUIRED`, `0` false `PASS`).
+- **Semantic safety layer (`src/voiceguard/semantic.py`, `scripts/train_model.py`, `scripts/evaluate_semantics.py`, `policies/baseline.json` `0.4.0`):** Archived `0.3.0.json`; expanded `datasets/semantic/` (`199` dev, `40` val, `36` held-out; `0` human-reviewed labels) across `INT-001`, `RBI-002`, `RBI-003`, `RBI-004`, `AI-001`, `AI-002`; added validation-only per-policy threshold selection (`models/semantic.json` `1.1.0`) and per-audit utterance score caching in `engine.py`.
+- **API, privacy, Vapi webhook & UI (`src/voiceguard/{api,storage,privacy,vapi}.py`, `frontend/*`):** Added `POST /api/v1/calls/batch`, `GET /api/v1/calls/{audit_id}`, `GET /api/v1/incidents`, `GET /api/v1/samples`, `POST /webhooks/vapi` (fixture `datasets/fixtures/vapi_end_of_call_fixture.json`), interactive `/docs` Swagger + offline `/guide`, `Bearer`/`postgres://`/`PAN` redaction, non-locking duplicate fast-path in `Store.enqueue`, and UI filters/sample loader.
+- **Tests, Compose/CI & benchmarks (`tests/test_{api,corpora,invariants,vapi,semantic}.py`, `scripts/{benchmark,load_benchmark,demo_api}.py`, `Dockerfile`, `compose.yaml`, `Makefile`, `.github/workflows/ci.yml`):** Added `postgres:16.6-bookworm` CI service and `stack` Compose profile; ran `1k`/`10k` throughput benchmarks, `rule-only` vs `hybrid` ablation, and staged loopback HTTP+worker load (`100`/`1k`/`10k`).
+- **Self-demonstrating product experience, human review & semantic refinement (`src/voiceguard/demo_scenarios.py`, `frontend/{index.html,app.js,review.html,style.css}`, `scripts/evaluate_human.py`, `docs/QUICKSTART.md`, `docs/screenshots/`):**
+  - Added 7 guided offline demo scenarios (timing violation, OTP solicitation, safe OTP warning, threat/coercion, incomplete transcript, balance mismatch, fully compliant call) + duplicate idempotency tester and verdict legend in UI.
+  - Added blinded human annotation form (`/review`, `frontend/review.html`) and comparison script (`scripts/evaluate_human.py`) without model leakage or auto-retraining.
+  - Added multi-credential safe warnings and veiled-threat/credit-repair examples to `development.jsonl` (`211`) and `validation.jsonl` (`46`) with validation-margin tie-breaking in `scripts/train_model.py`; evaluated on legacy `heldout.jsonl` (`36`) and fresh untouched `heldout_v2.jsonl` (`24`).
+  - Added `test_demo_mode_disabled_by_default_and_auth_enforced` verifying demo routes return `403` when `VOICEGUARD_DEMO=0`, `401` without auth, and `422` on forged `trusted_context`.
+  - Added developer onboarding & defense preparation suite: `docs/DEVELOPER_ONBOARDING.md` (12 chapters), `docs/INTERVIEW_PREPARATION.md` (~40 Q&As), and `docs/PRESENTATION_SCRIPT.md`.
+  - Captured and visually inspected live Edge headless screenshots (`dashboard_overview.png`, `blinded_review.png`, `dashboard_mobile.png`) and wrote `docs/QUICKSTART.md`.
 
 ### Fixed
-
-- Missing account identity could produce a per-rule contact-history PASS (VG-003).
-- Contradictory records sharing a historical call ID were accepted (VG-004).
+- `VG-005`–`VG-009` preserved; added `VG-010`: fixed `balance_mismatch` `TrustedContext` event-ID mismatch (`e1..e4`) and validation probability-margin tie-breaking in `scripts/train_model.py` (`AI-002` `heldout_v2` F1 `1.0000`, `INT-001` legacy `heldout` `0` FP).
 
 ### Verified
+- `python -m unittest discover -s tests -v`: `81` tests discovered; `71` passed (`10` in `test_postgres.py` skipped locally without PostgreSQL).
+- `python scripts/run.py` (`0.197 s` wall-clock) & `uv run --frozen --offline` (`0.233 s` wall-clock); `80/80` deterministic regression; `100` external ABCD/Taskmaster-2 calls (`0` false `PASS`); `scripts/demo_api.py`; `node --check frontend/app.js`; headless Edge screenshots inspected.
 
-- 44 unit/regression tests passed locally in 0.288 seconds.
-- 80 generated cases matched their independently specified per-rule outcomes:
-  30 PASS, 20 VIOLATION, 30 REVIEW_REQUIRED. These are agent-authored deterministic
-  regression fixtures, not human-reviewed labels or a semantic accuracy benchmark.
-- Frozen offline sample execution and lockfile check passed. No paid inference.
-- [Hosted CI run 47601130792](https://github.com/aayush-emmanuel/VoiceGuard/actions/runs/47601130792)
-  passed all tests, generated-case evaluation and Docker execution.
+### Remaining limitations
+- Local `.git` unavailable and no GitHub credentials/connector (`83da2686` is last remote HEAD; portable archive created in `dist/`).
+- Docker and PostgreSQL unavailable on host (`test_postgres.py` and Compose cold build await CI).
+- Live Chrome/Playwright browser automation blocked (`ENOENT DevToolsActivePort`); `0` human-reviewed labels.
+
+## 2026-12-06 — Financial references, contact controls and synthetic evaluation
+Implementation commit: [2771d36](https://github.com/aayush-emmanuel/VoiceGuard/commit/2771d367bb10463beafbb0bc80a75a5b8ab7a7f6).
+Hosted CI run [47601130792](https://github.com/aayush-emmanuel/VoiceGuard/actions/runs/47601130792) passed (`44` tests, `80` generated deterministic cases, Docker). Fixed `VG-003` and `VG-004`.
 
 ## 2026-12-06 — Reproducibility and successful hosted build
-
 Commit: [e71d78c](https://github.com/aayush-emmanuel/VoiceGuard/commit/e71d78cdb7facdb586209124d3769ed9518e0b9c).
+Pinned Python image digest from CI run [47564189304](https://github.com/aayush-emmanuel/VoiceGuard/actions/runs/47564189304) (`13s` Compose build/run). CI run [47564364399](https://github.com/aayush-emmanuel/VoiceGuard/actions/runs/47564364399) passed.
 
-- Pinned Python container image to the digest observed in the first successful CI run.
-- Recorded exact ABCD and Taskmaster upstream revisions; dataset bytes and checksums
-  remain unacquired, and the manifest explicitly distinguishes these states.
-- Recorded the initial hosted Compose build/run duration: 13 seconds, not a load test.
-- Hosted [CI run 47564364399](https://github.com/aayush-emmanuel/VoiceGuard/actions/runs/47564364399)
-  passed tests, sample commands and Docker execution.
-
-## 2026-12-06 — First published deterministic core
-
+## 2026-12-06 — First published deterministic core & Initial local foundation
 Commit: [33eecf7](https://github.com/aayush-emmanuel/VoiceGuard/commit/33eecf73d0d4fcf81491240f64e13be5d4d62791).
-
-- Published 44 project files to the user-supplied VoiceGuard repository through the
-  authenticated GitHub connector; retained the initial README commit as parent.
-- Added bounded canonical JSON call/event/policy contracts, immutable hashes and
-  explicit policy applicability/effective dates.
-- Added inclusive IST call-window checks, prior identity verification and exact
-  action/customer/account/amount/currency authorization with expiry and revocation.
-- Enforced single-use grants, decision precedence and review for unsupported checks.
-- Added an offline audit CLI and a fourth synthetic out-of-hours scenario.
-- Fixed unchecked type membership raising TypeError on malformed arrays (VG-002).
-- 30 tests passed locally and in hosted CI; Docker samples ran successfully.
-
-## 2026-12-06 — Initial local foundation
-
-No local commit: `.git` creation was denied. Included in the first published commit.
-
-- Read complete plan and original four-page assignment; preserved original files.
-- Created required project layout, README, draft submission, instructions, architecture,
-  invariant matrix, threat model, source notes, cost controls and progress/AI logs.
-- Created Python 3.13.1 zero-dependency project and generated a genuine uv lockfile.
-- Added Docker/Compose, Makefile, pinned-action CI workflow and ignore rules.
-- Added offline-only settings, three synthetic transcripts and separate draft labels.
-- Seven scaffold tests and frozen environment/smoke execution passed.
-- Checked official RBI policy sources, future amendment commencement and public
-  dataset license pages. No paid API calls or downloaded training corpus.
-
-## Maintenance
-
-For every coherent change, append or extend an entry with: date, behavior changed,
-affected modules, issue IDs, commands/results, limitations and known commit/run links.
-Keep historical counts as historical; never replace failed evidence with success claims.
-Do not record secrets, customer data or raw tokens. Do not fabricate issue history.
+`30` tests passed locally and in CI; fixed `VG-002`.

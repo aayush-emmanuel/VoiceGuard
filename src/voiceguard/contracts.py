@@ -269,7 +269,7 @@ class PolicyBundle:
                 keys(config,{'window_hours','review_at'},{'window_hours','review_at'})
                 integer(config['window_hours'],1,720)
                 integer(config['review_at'],1,2000)
-            elif detector in {'completeness','prior_auth','authorization','unavailable','reference_fact','contact_preference'}:
+            elif detector in {'completeness','prior_auth','authorization','unavailable','reference_fact','contact_preference','semantic'}:
                 keys(config,set(),set())
             else:
                 raise ContractError('Unsupported detector')

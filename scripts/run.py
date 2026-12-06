@@ -11,6 +11,7 @@ sys.path.insert(0,str(ROOT/'src'))
 from voiceguard.config import Settings
 from voiceguard.contracts import Call, PolicyBundle, MAX_BYTES
 from voiceguard.engine import audit
+from voiceguard.semantic import SemanticModel
 
 
 def bounded_read(path):
@@ -32,7 +33,8 @@ def main():
         paths=([args.call] if args.call else sorted((ROOT/'datasets/samples').glob('*.json'))+
                sorted((ROOT/'datasets/scenarios').glob('*.json')))
         if not paths: raise ValueError('No sample files')
-        results=[audit(Call.from_json(bounded_read(path)),bundle) for path in paths]
+        model=SemanticModel.load(ROOT/'models/semantic.json') if (ROOT/'models/semantic.json').exists() else None
+        results=[audit(Call.from_json(bounded_read(path)),bundle,model=model) for path in paths]
         print(json.dumps(dict(mode='offline',external_requests=0,audits=results,
                               elapsed_seconds=round(time.perf_counter()-start,6)),indent=2))
         return 0

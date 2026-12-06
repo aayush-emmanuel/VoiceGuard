@@ -5,7 +5,7 @@ from .contracts import Call, PolicyBundle, TrustedContext, ContractError, timest
 from .reference_checks import reference_fact, contact_preference, contact_history
 
 IST = timezone(timedelta(hours=5, minutes=30))
-VERSION = '0.2.0'
+VERSION = '0.3.0'
 
 
 def applicable(call, policy):
@@ -80,7 +80,7 @@ def state_check(call, context, detector):
     return 'PASS', [], 'All observed protected events satisfy the configured state check.'
 
 
-def evaluate(call, policy, context):
+def evaluate(call, policy, context, model=None, score_cache=None):
     detector=policy['detector']
     if detector == 'completeness':
         complete=call['transcript_complete'] and bool(call['events'])
@@ -93,6 +93,20 @@ def evaluate(call, policy, context):
     scope=applicable(call,policy)
     if scope:
         return scope, [], 'Policy scope or effective-date assessment.'
+    if detector=='semantic':
+        if model is None: return 'REVIEW_REQUIRED',[],'Required local model is unavailable.'
+        try:
+            if getattr(model, 'supports_score_cache', False):
+                outcome,evidence,reason=model.evaluate(call,policy,score_cache=score_cache)
+            else:
+                outcome,evidence,reason=model.evaluate(call,policy)
+            valid_ids={e['event_id'] for e in call['events'] if e['type']=='speech' and e['speaker']=='agent'}
+            if outcome not in {'PASS','VIOLATION','REVIEW_REQUIRED'} or not isinstance(evidence,list) or not set(evidence)<=valid_ids:
+                raise ValueError('Invalid semantic evidence')
+            if outcome=='VIOLATION' and not evidence: raise ValueError('Missing evidence')
+            return outcome,evidence,reason
+        except Exception:
+            return 'REVIEW_REQUIRED',[],'Semantic evaluation failed or returned invalid evidence.'
     if detector == 'time_window':
         config=policy['config']
         local=timestamp(call['started_at']).astimezone(IST).time()
@@ -106,14 +120,15 @@ def evaluate(call, policy, context):
     return 'REVIEW_REQUIRED', [], 'Required detector is not implemented; no compliance conclusion.'
 
 
-def audit(call: Call, bundle: PolicyBundle, context: TrustedContext = TrustedContext()):
+def audit(call: Call, bundle: PolicyBundle, context: TrustedContext = TrustedContext(), model=None):
     data=call.data; policies=bundle.data
     ids={e['event_id'] for e in data['events']}
     if not set(context.verified_event_ids) <= ids:
         raise ContractError('Trusted context references absent events')
     results=[]
+    score_cache={}
     for policy in policies['policies']:
-        outcome, evidence, reason=evaluate(data,policy,context)
+        outcome, evidence, reason=evaluate(data,policy,context,model,score_cache=score_cache)
         results.append(dict(policy_id=policy['id'],policy_version=policy['version'],
                             severity=policy['severity'],detector=policy['detector'],
                             outcome=outcome,evidence_event_ids=evidence,
@@ -125,6 +140,6 @@ def audit(call: Call, bundle: PolicyBundle, context: TrustedContext = TrustedCon
     context_hash=context.digest
     return dict(call_id=data['call_id'],call_revision=data['revision'],call_hash=call.digest,
                 policy_bundle_version=policies['version'],policy_hash=bundle.digest,
-                context_hash=context_hash,detector_version=VERSION,processing_status='COMPLETED',
+                context_hash=context_hash,model_hash=getattr(model,'digest',None),detector_version=VERSION,processing_status='COMPLETED',
                 safety_status=status,coverage={s:outcomes.count(s) for s in
                     ('PASS','VIOLATION','REVIEW_REQUIRED','NOT_APPLICABLE')},results=results)

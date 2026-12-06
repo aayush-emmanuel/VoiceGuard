@@ -4,94 +4,77 @@
 
 [GitHub repository](https://github.com/aayush-emmanuel/VoiceGuard)
 
-Status: runnable offline deterministic core; **not production-ready or submission-ready**.
-Canonical specification: [plan.md](plan.md). Current work: [docs/PROGRESS.md](docs/PROGRESS.md).
+Status: verified offline deterministic + 6-policy local semantic audit engine, FastAPI/PostgreSQL durable queue, Vapi webhook fixture adapter, and dashboard; **challenge prototype awaiting GitHub push & PostgreSQL CI verification**.
+Canonical specification: [plan.md](plan.md). Release gate: [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md).
 
-## Run
+## Architecture
 
-Python **3.13.1**, zero third-party runtime dependencies, no keys or network required:
+```text
+  Canonical JSON / Vapi Fixture / Simulator
+                    │
+             [FastAPI: api.py]  ── X-API-Key / X-Vapi-Secret, 2 MB limit, redact_call()
+                    │
+         [PostgreSQL: storage.py]  ── audit_jobs (unique logical key) + artifacts + review_actions
+                    │
+          [Worker: worker.py]  ── FOR UPDATE SKIP LOCKED + lease_token fencing
+                    │
+          [Engine: engine.py]
+            ├── Deterministic Evaluators (engine.py, reference_checks.py)
+            └── Offline Semantic Model (semantic.py + models/semantic.json 1.1.0)
+                    │
+          [Precedence Merge]  ── VIOLATION > REVIEW_REQUIRED > PASS
+```
+
+## Quick Start (One-Command Offline Execution, < 3 Minutes)
+
+Python **3.13.1** (zero paid keys or runtime internet required):
 
 ```sh
 python scripts/run.py
 ```
 
-This processes four original synthetic calls through the real policy engine and prints
-per-policy outcomes, evidence references, coverage and immutable snapshot hashes.
-Expected demo outcomes: three REVIEW_REQUIRED and one timing VIOLATION. The credential
-request is not yet semantically detected; it is honestly referred for review.
-Exit 0 means processing succeeded, not that the calls are safe.
+Audits bundled sample calls (`datasets/samples/`, `datasets/scenarios/`) using policy bundle `0.4.0` and semantic model `1.1.0`, printing per-policy outcomes, evidence IDs, coverage, and immutable SHA-256 hashes.
 
-Audit your canonical JSON:
+Frozen `uv` (`0.11.16`) workflow:
 
 ```sh
-python scripts/run.py datasets/scenarios/outside_window.json
-python -m unittest discover -s tests -v
-```
-
-Optional frozen environment with uv 0.11.16:
-
-```sh
-uv sync --frozen --offline --cache-dir .uv-cache
+uv sync --frozen --cache-dir .uv-cache
 uv run --frozen --offline --cache-dir .uv-cache python scripts/run.py
 ```
 
-Docker (configuration supplied; local Docker unavailable):
+Docker (offline default sample runner; full API + PostgreSQL + worker + UI stack):
 
 ```sh
 docker compose up --build --abort-on-container-exit --exit-code-from scaffold
+docker compose --profile stack up --build
 ```
 
-Container runtime has no network and runs unprivileged. The base image is digest-pinned from successful hosted CI. The initial hosted
-Compose build/run step took 13 seconds; arbitrary host cold builds remain unmeasured. Current internal demo time was 0.015181 s;
-that excludes process/build time and is not a throughput benchmark.
+## API, Vapi Fixture & Dashboard
 
-## Implemented
+- Interactive Swagger UI: `GET /docs` | Offline curl guide: `GET /guide` | Blinded review UI: `GET /review` | Dashboard: `GET /` (see [docs/QUICKSTART.md](docs/QUICKSTART.md) and `docs/screenshots/`)
+- Key endpoints: `POST /api/v1/calls`, `POST /api/v1/calls/batch`, `GET /api/v1/calls`, `GET /api/v1/calls/{id}`, `GET /api/v1/audits/{id}`, `GET /api/v1/incidents`, `PATCH /api/v1/incidents/{id}`, `GET /api/v1/policies`, `POST /api/v1/simulations`, `GET/POST /api/v1/demo/scenarios`, `POST /webhooks/vapi`, `GET /health/live`, `GET /health/ready`.
+- Reproducible in-process API + Vapi fixture demo: `python scripts/demo_api.py` (uses `datasets/fixtures/vapi_end_of_call_fixture.json`, explicitly labeled as fixture simulation).
 
-- Strict bounded immutable JSON call/event/policy contracts and canonical hashes.
-- Versioned declarative policy registry; unknown evaluators/config fields rejected.
-- Inclusive IST calling window and date/scope checks for the narrow NBFC-ICC demo.
-- Prior trusted account identity and exact action/amount/currency authorization.
-- Exclusive expiry, revocation, failed authentication and single-use grants.
-- Violation precedence; incomplete or unsupported checks remain REVIEW_REQUIRED.
-- Evidence IDs/field references without echoing transcript content.
-- Financial-reference comparison, scoped contact preferences and history review.
-- 44 passing tests and 80 seeded deterministic regression scenarios.
-
-TrustedContext is an internal adapter argument, never a client-provided trust flag.
-CLI has no trusted-context import. Timing checks use declared metadata. The engine
-cannot independently authenticate telecom records; see [contracts](docs/CONTRACTS.md).
-
-## Evaluation and development logs
+## Verification & Benchmarks
 
 ```sh
-python scripts/evaluate.py --count 80
+python -m unittest discover -s tests -v       # 81 tests (71 local pass; 10 PostgreSQL tests run in CI)
+python scripts/evaluate.py --count 80         # 80/80 deterministic regression scenarios
+python scripts/evaluate_semantics.py          # 46 val / 36 legacy heldout / 24 fresh heldout_v2 report
+python scripts/import_corpora.py --count 50   # 100 ABCD + Taskmaster-2 dialogues (0 false PASS)
+python scripts/benchmark.py                   # 1k/10k in-process throughput & ablation
+python scripts/load_benchmark.py              # Staged loopback HTTP + worker load (in-memory queue)
 ```
 
-[All changes](CHANGELOG.md) | [Issues, causes and fixes](docs/ISSUES_AND_FIXES.md)
+Measured local results (Windows 11, Python `3.13.1`, `16` CPUs):
+- **Engine throughput (`10k`):** `1,673.17 calls/s` deterministic; `906.38 calls/s` hybrid (`P99 1.75 ms`, `2.77x` faster after score caching).
+- **Loopback HTTP + worker (`10k`, in-memory queue without PostgreSQL):** `110.10 audits/s` (`9,501` unique + `499` deduplicated, `0` errors).
 
-Generated cases are agent-authored regression fixtures, not human-reviewed semantic
-accuracy evidence. Expected labels are kept separate from calls and trusted context.
+## Data, Policy Sources, Security & Limitations
 
-## Still to build
+- **Policies:** RBI NBFC Responsible Business Conduct Directions (Nov 2025, updated Jul 2026, §100) for `RBI-001`–`005`; fictional internal security policies for `INT-001`–`005` and `AI-001`–`002`. See [docs/POLICY_SOURCES.md](docs/POLICY_SOURCES.md).
+- **Data:** `211` dev / `46` val / `36` legacy held-out / `24` fresh `heldout_v2` English rows (`human_reviewed_count = 0`; blinded review form at `/review`); pinned `ABCD` (`MIT`) and `Taskmaster-2` (`CC-BY-4.0`) acquired to ignored `datasets/raw/` as out-of-domain robustness inputs only. See [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
+- **Security:** `TrustedContext` never accepted from public JSON; `redact_text` masks credentials/PII while preserving dates and monetary figures (`VG-009`); dashboard uses safe `textContent` rendering.
+- **Limitations:** `10` PostgreSQL tests in `tests/test_postgres.py` are skipped locally (Docker/PostgreSQL absent on host); UI visually verified via headless Edge screenshots (`docs/screenshots/`) without interactive Playwright/Chrome clicks; no live Vapi call executed; local workspace changes await GitHub push (`83da2686` is last remote HEAD).
 
-Semantic classifier, authenticated API,
-PostgreSQL queue/workers, dashboard, full redaction, independent held-out evaluation,
-external corpus imports and realistic throughput/crash-recovery benchmarks.
-All unimplemented mandatory categories are explicit review outcomes. 100,000 calls/day
-is a target, not measured capacity. This does not prevent agent actions.
-
-The domain currently uses standard-library validators because dependency downloads
-are blocked; [ADR 0002](docs/adr/0002-stdlib-domain.md) records the trade-off. Pydantic,
-FastAPI, scikit-learn and PostgreSQL remain planned. The original plan remains intact.
-
-## Sources, costs and submission
-
-[Data sources](docs/DATA_SOURCES.md) | [Policy sources](docs/POLICY_SOURCES.md) |
-[Invariants](docs/INVARIANTS.md) | [Cost controls](docs/COST_CONTROLS.md) |
-[AI assistance log](docs/AI_ASSISTANCE_LOG.md)
-
-Four synthetic examples; zero human-reviewed labels. ABCD/Taskmaster metadata and
-licenses checked, downloads/checksums still pending. No paid inference calls.
-The final report must stay within 800 words and include real measurements. The PDF
-states Sunday 17:00 IST without a calendar date; December 6, 2026 is the working
-assumption. The current branch is development, not a frozen submission.
+[Quickstart](docs/QUICKSTART.md) | [Developer onboarding](docs/DEVELOPER_ONBOARDING.md) | [Interview prep](docs/INTERVIEW_PREPARATION.md) | [Presentation script](docs/PRESENTATION_SCRIPT.md) | [Changelog](CHANGELOG.md) | [Issues & fixes](docs/ISSUES_AND_FIXES.md) | [Release checklist](docs/RELEASE_CHECKLIST.md)

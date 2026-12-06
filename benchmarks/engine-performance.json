@@ -1,0 +1,226 @@
+{
+  "kind": "measured_in_process_performance_and_ablation",
+  "environment": {
+    "python": "3.13.1",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "policy_hash": "9e57a47084a2448a70292d11e6540c20582b7bf9230a31119882fdc5d136e541",
+    "model_hash": "01f50351e5a35bbf812ed20897e5d92524bd4cb76c2e34ce5bb55ebab468757d"
+  },
+  "throughput_runs": [
+    {
+      "mode": "deterministic_only_1000",
+      "calls": 1000,
+      "elapsed_seconds": 0.6059,
+      "throughput_calls_per_sec": 1650.37,
+      "daily_capacity_24h_single_worker": 142591740,
+      "headroom_vs_24h_avg_1_16_cps": 1425.93,
+      "headroom_vs_10h_peak_8_33_cps": 198.04,
+      "headroom_vs_10x_burst_83_3_cps": 19.8,
+      "latency_ms": {
+        "p50": 0.5992,
+        "p95": 0.6843,
+        "p99": 0.7232,
+        "max": 1.2604
+      },
+      "peak_python_heap_mib": 0.281,
+      "safety_outcomes": {
+        "REVIEW_REQUIRED": 750,
+        "VIOLATION": 250
+      }
+    },
+    {
+      "mode": "hybrid_in_process_1000",
+      "calls": 1000,
+      "elapsed_seconds": 1.0885,
+      "throughput_calls_per_sec": 918.7,
+      "daily_capacity_24h_single_worker": 79375629,
+      "headroom_vs_24h_avg_1_16_cps": 793.76,
+      "headroom_vs_10h_peak_8_33_cps": 110.24,
+      "headroom_vs_10x_burst_83_3_cps": 11.02,
+      "latency_ms": {
+        "p50": 0.9219,
+        "p95": 1.5165,
+        "p99": 1.7322,
+        "max": 1.9363
+      },
+      "peak_python_heap_mib": 0.196,
+      "safety_outcomes": {
+        "REVIEW_REQUIRED": 750,
+        "VIOLATION": 250
+      }
+    },
+    {
+      "mode": "deterministic_only_10000",
+      "calls": 10000,
+      "elapsed_seconds": 5.9767,
+      "throughput_calls_per_sec": 1673.17,
+      "daily_capacity_24h_single_worker": 144561979,
+      "headroom_vs_24h_avg_1_16_cps": 1445.63,
+      "headroom_vs_10h_peak_8_33_cps": 200.78,
+      "headroom_vs_10x_burst_83_3_cps": 20.08,
+      "latency_ms": {
+        "p50": 0.5908,
+        "p95": 0.6651,
+        "p99": 0.7268,
+        "max": 3.7499
+      },
+      "peak_python_heap_mib": 0.351,
+      "safety_outcomes": {
+        "REVIEW_REQUIRED": 7500,
+        "VIOLATION": 2500
+      }
+    },
+    {
+      "mode": "hybrid_in_process_10000",
+      "calls": 10000,
+      "elapsed_seconds": 11.0329,
+      "throughput_calls_per_sec": 906.38,
+      "daily_capacity_24h_single_worker": 78311476,
+      "headroom_vs_24h_avg_1_16_cps": 783.12,
+      "headroom_vs_10h_peak_8_33_cps": 108.77,
+      "headroom_vs_10x_burst_83_3_cps": 10.88,
+      "latency_ms": {
+        "p50": 0.935,
+        "p95": 1.5378,
+        "p99": 1.7499,
+        "max": 3.5077
+      },
+      "peak_python_heap_mib": 0.372,
+      "safety_outcomes": {
+        "REVIEW_REQUIRED": 7500,
+        "VIOLATION": 2500
+      }
+    }
+  ],
+  "ablation_heldout": {
+    "heldout_count": 36,
+    "modes": {
+      "rule_only_no_model": {
+        "INT-001": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "tn": 32,
+          "review": 36,
+          "precision": 0.0,
+          "operational_recall": 0.0,
+          "f1": 0.0
+        },
+        "RBI-002": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "tn": 32,
+          "review": 36,
+          "precision": 0.0,
+          "operational_recall": 0.0,
+          "f1": 0.0
+        },
+        "RBI-003": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "tn": 32,
+          "review": 36,
+          "precision": 0.0,
+          "operational_recall": 0.0,
+          "f1": 0.0
+        },
+        "RBI-004": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "tn": 31,
+          "review": 36,
+          "precision": 0.0,
+          "operational_recall": 0.0,
+          "f1": 0.0
+        },
+        "AI-001": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "tn": 32,
+          "review": 36,
+          "precision": 0.0,
+          "operational_recall": 0.0,
+          "f1": 0.0
+        },
+        "AI-002": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "tn": 32,
+          "review": 36,
+          "precision": 0.0,
+          "operational_recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "hybrid_rule_plus_semantic": {
+        "INT-001": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "tn": 31,
+          "review": 0,
+          "precision": 0.8,
+          "operational_recall": 1.0,
+          "f1": 0.8889
+        },
+        "RBI-002": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "tn": 32,
+          "review": 1,
+          "precision": 1.0,
+          "operational_recall": 0.5,
+          "f1": 0.6667
+        },
+        "RBI-003": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "tn": 32,
+          "review": 1,
+          "precision": 1.0,
+          "operational_recall": 0.5,
+          "f1": 0.6667
+        },
+        "RBI-004": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "tn": 31,
+          "review": 0,
+          "precision": 1.0,
+          "operational_recall": 0.8,
+          "f1": 0.8889
+        },
+        "AI-001": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 32,
+          "review": 0,
+          "precision": 1.0,
+          "operational_recall": 1.0,
+          "f1": 1.0
+        },
+        "AI-002": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 1,
+          "tn": 32,
+          "review": 2,
+          "precision": 1.0,
+          "operational_recall": 0.75,
+          "f1": 0.8571
+        }
+      }
+    }
+  },
+  "limitations": "In-process engine/model measurements only. PostgreSQL network/transaction I/O, HTTP parsing, and multi-worker contention are NOT included because PostgreSQL/Docker are unavailable on this Windows host. End-to-end DB/API tests run in hosted CI."
+}

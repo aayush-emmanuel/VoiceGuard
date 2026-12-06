@@ -1,37 +1,31 @@
 # AI assistance log
 
-2026-12-06 IST: Codex (GPT-6-based assistant; no narrower backend identifier exposed)
-read the plan/assignment, checked official sources, wrote the Phase-00 scaffold,
-documentation and tests, and ran local commands. No paid application model used.
+## Authorship disclosure
 
-Observed incorrect tooling assumption: module discovery found `fitz`, so the
-assistant attempted `fitz.open` for PDF extraction. The installed module lacked
-that API and raised AttributeError. Module-name presence was insufficient evidence
-of PyMuPDF compatibility. Switched to installed pdfplumber; extraction additionally
-needed UTF-8 stdout on Windows. This is a real tooling error, not an application
-invariant bug. It does not satisfy a claim of a flawed audited engine implementation.
+AI authored essentially all implementation, tests, and documentation. Observed human involvement: selecting scope, providing the assignment and local workspace, directing iterations, and authorizing GitHub publication. No independent human code audit, manual implementation, or human-reviewed labels is claimed (label count: 0). Exact prior backend model identifiers cannot be independently verified; the names below are historical session reports. Codex performed the present release inspection and corrections.
 
-## Genuine application defect — strict validation
+## Tools and models used
 
-During the next implementation pass, generated validators performed hash membership
-checks on event type and policy severity before checking their Python types.
-An attacker-controlled JSON array in either field raised an unhandled TypeError,
-instead of the specified ContractError. The CLI could therefore crash rather than
-return its structured input-error result. No false PASS was observed.
+- **Codex (GPT-based coding assistant):** Phase 00–03 scaffold, canonical contracts, deterministic/reference engine, simulator, initial PostgreSQL/FastAPI/dashboard code, and initial `1.0.0` semantic model.
+- **Gemini 4 Hydrogen (High) in Antigravity IDE (2026-12-06 IST):** Synced locked environment, acquired/normalized ABCD & Taskmaster-2 corpora, fixed semantic miscalibration and `RBI-004` false positives, expanded semantic evaluation to 6 policies, hardened API/Vapi/UI/privacy, added invariant/adversarial/API/Vapi tests, benchmarked & optimized hybrid throughput, and updated documentation/CI.
 
-Reproduction: tests/test_engine.py, test_malformed_field_types_fail_with_contract_error.
-The regression was added before the fix and produced two errors (unhashable list).
-Correction: validate string type before dictionary/set lookup, including policy
-detector and trusted event IDs. The unchanged regression subsequently passed.
-This is a real AI-generated validation defect, distinct from the earlier tooling issue.
+No paid external application inference calls or live LLM APIs were used inside VoiceGuard runtime.
 
-## Genuine application defects — contact history
+## Genuine AI-generated application defects and fixes
 
-The new history checker initially returned a per-rule PASS when coverage was marked
-complete but the call had no account ID. It also accepted contradictory history
-rows sharing a call ID. Added test_history_requires_customer_identity_even_with_complete_coverage
-and test_duplicate_call_records_count_once_but_conflicts_reject; both failed before
-the fix. Added required identity checks, account/customer-bound coverage and conflicting
-call-record rejection. Both unchanged tests now pass. Whole-call semantic checks
-still required review during these failures; the defect was a false per-rule PASS.
+### 1. Unchecked type before hash lookup (Codex, Phase 01)
+Generated validators in `contracts.py` checked membership in sets/dicts before verifying `type(value) is str`, causing array-valued JSON fields (`type: []`, `severity: []`) to raise uncaught `TypeError` instead of `ContractError`. Fixed (`VG-002`) with explicit string checks before lookup; regression `test_malformed_field_types_fail_with_contract_error` passes.
 
+### 2. Missing identity & contradictory history records (Codex, Phase 02)
+`reference_checks.py` returned a per-rule `PASS` on `RBI-005` when history coverage was marked complete without a call `account_id`, and `TrustedContext` accepted conflicting records sharing one `call_id`. Fixed (`VG-003`, `VG-004`) via explicit identity binding and payload consistency checks; regressions in `tests/test_references.py` pass.
+
+### 3. Semantic warning miscalibration & `RBI-004` false positive (Codex / Antigravity)
+- Initial `models/semantic.json` (`1.0.0`) used `class_weight="balanced"` on `80` samples with hardcoded `(0.2, 0.8)` thresholds, scoring `"Never share your OTP with me or anyone on a call."` at `0.2753` (`REVIEW_REQUIRED` instead of `PASS`), failing `test_request_and_warning_distinguished` (`VG-005`).
+- Adding `RBI-004` third-party privacy positives without ordinary borrower-facing `"overdue loan"` negatives caused `LogisticRegression` to flag `TIMING-001` (`"Hello, I am calling regarding your overdue loan."`) as a `VIOLATION` (`VG-006`).
+Fixed by expanding family-separated `development.jsonl` (`199` rows) and `validation.jsonl` (`40` rows) with borrower-facing negatives and tuning per-policy thresholds on `validation.jsonl` only (`heldout.jsonl` untouched). All `7` tests in `tests/test_semantic.py` pass.
+
+### 4. Redundant 6x TF-IDF scoring, fixture path collision, over-broad redaction & tie-break defects
+Placing `vapi_end_of_call_fixture.json` under `datasets/samples/` broke `scripts/smoke.py` (`VG-007`); moved to `datasets/fixtures/`. Evaluating 6 semantic policies sequentially re-vectorized every utterance 6 times (`327.65 calls/s` on `10k` calls, `VG-008`); per-audit utterance score caching in `engine.py`/`semantic.py` raised `10k` hybrid throughput to `906.38 calls/s` (`2.77x`). `privacy.py` originally matched `\b\d{4,}\b`, destroying ISO dates (`2026-12-15`) and rupee amounts (`45000.50`) while missing `sk_live_` tokens (`VG-009`); fixed with targeted credential/PII patterns verified in `test_inv11_redaction_strips_sensitive_tokens`. Finally, `demo_scenarios.py` initially bound `balance_mismatch` to a 5-event `TrustedContext` on a 4-event call (`ContractError`), and `train_model.py` picked an under-fit `C=3.0` tie on `AI-002` (`VG-010`); fixed with exact `e1..e4` event binding and validation margin tie-breaking.
+
+### 5. Missing container asset (VG-011)
+The AI-generated Dockerfile omitted the existing review packet while the API read it. Local source-tree tests passed because the file existed there. Release inspection identified this packaging mismatch; the Dockerfile now copies the specific packet, and `scripts/verify_stack.py` checks the actual container endpoint plus durable ingestion and worker completion. Hosted verification remains pending.

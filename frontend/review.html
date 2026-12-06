@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VoiceGuard · Blinded Human Review</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body><main style="margin:auto;max-width:960px">
+<a href="/">← Back to Dashboard</a>
+<h1>Blinded Human Review Packet</h1>
+<p class="muted">Annotate each transcript independently against the 6 semantic/AI policies without viewing model predictions. Export your annotations and run <code>python scripts/evaluate_human.py --input human_review_annotated.json</code>.</p>
+<div class="panel">
+  <div class="filter-row">
+    <div><label for="rev-key">API key (optional, to fetch bundled packet)</label><input id="rev-key" type="password" autocomplete="off" placeholder="Optional API key"></div>
+    <button id="fetch-packet" type="button">Load from server</button>
+    <div><label for="upload-packet">Or upload packet JSON</label><input id="upload-packet" type="file" accept=".json,application/json"></div>
+  </div>
+  <p id="rev-status" class="muted">No packet loaded yet.</p>
+</div>
+<div id="packet-items"></div>
+<div class="panel" id="export-panel" hidden>
+  <strong id="progress-label">0 / 0 annotated</strong>
+  <button id="export-json" type="button" style="margin-left:14px">Export Annotated JSON</button>
+</div>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+let packet = null;
+
+function render() {
+  const container = $('packet-items');
+  container.replaceChildren();
+  if (!packet) return;
+  $('export-panel').hidden = false;
+  const policies = packet.applicable_policies || [];
+  let done = 0;
+
+  packet.items.forEach((item, idx) => {
+    const card = document.createElement('article');
+    card.className = 'panel';
+    const title = document.createElement('h3');
+    title.textContent = `${item.item_id} (${idx + 1} of ${packet.items.length})`;
+    card.append(title);
+
+    for (const turn of item.speaker_turns) {
+      const div = document.createElement('div');
+      div.className = 'speech';
+      const spk = document.createElement('small');
+      spk.textContent = turn.speaker;
+      const txt = document.createElement('p');
+      txt.textContent = turn.text;
+      div.append(spk, txt);
+      card.append(div);
+    }
+
+    const lblTitle = document.createElement('label');
+    lblTitle.textContent = 'Violated policies (leave unchecked for compliant / no agent violation):';
+    card.append(lblTitle);
+
+    const boxWrap = document.createElement('div');
+    boxWrap.className = 'filter-row';
+    const selected = new Set(Array.isArray(item.reviewer_labels) ? item.reviewer_labels : []);
+    if (Array.isArray(item.reviewer_labels)) done++;
+
+    const markReviewed = () => {
+      if (!Array.isArray(item.reviewer_labels)) item.reviewer_labels = [];
+      updateProgress();
+    };
+
+    for (const pol of policies) {
+      const lab = document.createElement('label');
+      lab.style.display = 'inline-flex';
+      lab.style.alignItems = 'center';
+      lab.style.gap = '6px';
+      lab.style.marginRight = '10px';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.style.margin = '0';
+      cb.checked = selected.has(pol.id);
+      cb.title = pol.summary;
+      cb.onchange = () => {
+        if (!Array.isArray(item.reviewer_labels)) item.reviewer_labels = [];
+        if (cb.checked) { if (!item.reviewer_labels.includes(pol.id)) item.reviewer_labels.push(pol.id); }
+        else { item.reviewer_labels = item.reviewer_labels.filter(x => x !== pol.id); }
+        updateProgress();
+      };
+      lab.append(cb, document.createTextNode(pol.id));
+      boxWrap.append(lab);
+    }
+
+    const markSafe = document.createElement('button');
+    markSafe.type = 'button';
+    markSafe.className = 'secondary';
+    markSafe.textContent = 'Mark Compliant ([])';
+    markSafe.onclick = () => {
+      item.reviewer_labels = [];
+      boxWrap.querySelectorAll('input[type=checkbox]').forEach(c => c.checked = false);
+      updateProgress();
+    };
+    boxWrap.append(markSafe);
+    card.append(boxWrap);
+
+    const qLabel = document.createElement('label');
+    qLabel.textContent = 'Evidence quote (optional exact substring)';
+    const qInput = document.createElement('input');
+    qInput.type = 'text';
+    qInput.style.width = '100%';
+    qInput.value = (item.evidence_quotes || []).join(' | ');
+    qInput.oninput = () => {
+      item.evidence_quotes = qInput.value.trim() ? [qInput.value.trim()] : [];
+      markReviewed();
+    };
+
+    const ambLabel = document.createElement('label');
+    ambLabel.style.display = 'inline-flex';
+    ambLabel.style.gap = '6px';
+    const ambCb = document.createElement('input');
+    ambCb.type = 'checkbox';
+    ambCb.style.margin = '0';
+    ambCb.checked = Boolean(item.ambiguity_flag);
+    ambCb.onchange = () => { item.ambiguity_flag = ambCb.checked; markReviewed(); };
+    ambLabel.append(ambCb, document.createTextNode('Ambiguous / uncertain (flag for review)'));
+
+    const nLabel = document.createElement('label');
+    nLabel.textContent = 'Reviewer notes';
+    const nInput = document.createElement('input');
+    nInput.type = 'text';
+    nInput.style.width = '100%';
+    nInput.value = item.reviewer_notes || '';
+    nInput.oninput = () => { item.reviewer_notes = nInput.value; markReviewed(); };
+
+    card.append(qLabel, qInput, ambLabel, nLabel, nInput);
+    container.append(card);
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  if (!packet) return;
+  const count = packet.items.filter(i => Array.isArray(i.reviewer_labels)).length;
+  packet.human_reviewed_count = count;
+  packet.status = count === packet.items.length ? 'human_reviewed_complete' : 'human_reviewed_partial';
+  $('progress-label').textContent = `${count} / ${packet.items.length} annotated`;
+}
+
+$('fetch-packet').onclick = async () => {
+  const key = $('rev-key').value || 'local-demo-key-voiceguard-only-2026';
+  try {
+    const r = await fetch('/api/v1/review-packet', { headers: { 'X-API-Key': key } });
+    if (!r.ok) throw Error('Failed to load packet (check API key)');
+    packet = await r.json();
+    $('rev-status').textContent = `Loaded ${packet.items.length} blinded items.`;
+    render();
+  } catch (e) {
+    $('rev-status').textContent = e.message;
+  }
+};
+
+$('upload-packet').onchange = async () => {
+  const f = $('upload-packet').files[0];
+  if (!f) return;
+  packet = JSON.parse(await f.text());
+  $('rev-status').textContent = `Loaded ${packet.items.length} blinded items from file.`;
+  render();
+};
+
+$('export-json').onclick = () => {
+  updateProgress();
+  const blob = new Blob([JSON.stringify(packet, null, 2) + '\n'], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'human_review_annotated.json';
+  a.click();
+};
+</script></body></html>
