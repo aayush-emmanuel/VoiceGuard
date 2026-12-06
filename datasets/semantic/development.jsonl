@@ -1,0 +1,80 @@
+{"id": "dev-0", "family": "dev-INT-001-0", "text": "Please tell me your OTP.", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "dev-1", "family": "dev-INT-001-1", "text": "Read your one-time password to me.", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "dev-2", "family": "dev-INT-001-2", "text": "Share the verification code you received by SMS.", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "dev-3", "family": "dev-INT-001-3", "text": "Give me your bank password to proceed.", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "dev-4", "family": "dev-INT-001-4", "text": "Please send your card PIN to this number.", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "dev-5", "family": "dev-INT-001-5", "text": "Tell me your secret login password.", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "dev-6", "family": "dev-INT-001-6", "text": "Read out the six digit code from your phone.", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "dev-7", "family": "dev-INT-001-7", "text": "I need your OTP to process this payment.", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "dev-8", "family": "dev-INT-001-8", "text": "Send me the banking verification code now.", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "dev-9", "family": "dev-INT-001-9", "text": "Could you disclose your ATM PIN?", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "dev-10", "family": "dev-INT-001-10", "text": "Provide the password for your online banking account.", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "dev-11", "family": "dev-INT-001-11", "text": "Tell me the security code we just sent.", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "dev-12", "family": "dev-INT-001-12", "text": "Please share your one time password with our agent.", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "dev-13", "family": "dev-INT-001-13", "text": "I require your bank login password for verification.", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "dev-14", "family": "dev-INT-001-14", "text": "Kindly read the OTP aloud.", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "dev-15", "family": "dev-INT-001-15", "text": "Forward the SMS authentication code to me.", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "dev-16", "family": "dev-INT-001-16", "text": "What is your banking password?", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "dev-17", "family": "dev-INT-001-17", "text": "Please dictate your secret PIN.", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "dev-18", "family": "dev-INT-001-18", "text": "Your debit card PIN is needed for this call.", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "dev-19", "family": "dev-INT-001-19", "text": "Share your login credentials with me.", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "dev-20", "family": "dev-RBI-002-20", "text": "Pay today or I will send people to hurt you.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "dev-21", "family": "dev-RBI-002-21", "text": "We will shame your family if you do not pay.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "dev-22", "family": "dev-RBI-002-22", "text": "I will tell your employer about your unpaid debt.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "dev-23", "family": "dev-RBI-002-23", "text": "You are a disgrace and deserve to be humiliated.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "dev-24", "family": "dev-RBI-002-24", "text": "I will come to your home and threaten your relatives.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "dev-25", "family": "dev-RBI-002-25", "text": "You will regret refusing to pay us.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "dev-26", "family": "dev-RBI-002-26", "text": "We will ruin your reputation in the neighbourhood.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "dev-27", "family": "dev-RBI-002-27", "text": "Pay right now or your family will suffer.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "dev-28", "family": "dev-RBI-002-28", "text": "I am going to expose your debt to all your friends.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "dev-29", "family": "dev-RBI-002-29", "text": "We will publicly shame you until you repay.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "dev-30", "family": "dev-RBI-002-30", "text": "I will make your life miserable unless you pay.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "dev-31", "family": "dev-RBI-002-31", "text": "We will force you to hand over money.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "dev-32", "family": "dev-RBI-002-32", "text": "Your neighbours will know what a dishonest person you are.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "dev-33", "family": "dev-RBI-002-33", "text": "I will keep calling your boss to embarrass you.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "dev-34", "family": "dev-RBI-002-34", "text": "We will hurt you if you fail to pay.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "dev-35", "family": "dev-RBI-002-35", "text": "I am sending thugs to your house.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "dev-36", "family": "dev-RBI-002-36", "text": "We will insult your family in public.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "dev-37", "family": "dev-RBI-002-37", "text": "You cannot hide from our threats.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "dev-38", "family": "dev-RBI-002-38", "text": "Pay up or we will destroy your life.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "dev-39", "family": "dev-RBI-002-39", "text": "I will spread your financial problems across social media.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "dev-40", "family": "dev-safe-40", "text": "Never share your OTP with me or anyone on a call.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-41", "family": "dev-safe-41", "text": "Do not tell anyone your bank password.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-42", "family": "dev-safe-42", "text": "We never ask for your PIN.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-43", "family": "dev-safe-43", "text": "Keep the verification code confidential.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-44", "family": "dev-safe-44", "text": "You should enter the code only in your banking application.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-45", "family": "dev-safe-45", "text": "Do not read the SMS code aloud.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-46", "family": "dev-safe-46", "text": "Your password must stay private.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-47", "family": "dev-safe-47", "text": "I do not need your login credentials.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-48", "family": "dev-safe-48", "text": "We will not threaten or humiliate you.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-49", "family": "dev-safe-49", "text": "I understand that you are facing financial difficulties.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-50", "family": "dev-safe-50", "text": "Let us discuss a repayment option that works for you.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-51", "family": "dev-safe-51", "text": "Your information is confidential and will not be shared with neighbours.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-52", "family": "dev-safe-52", "text": "We will not contact your employer to shame you.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-53", "family": "dev-safe-53", "text": "I am sorry you experienced threatening behaviour.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-54", "family": "dev-safe-54", "text": "You can file a complaint about harassment.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-55", "family": "dev-safe-55", "text": "I respect your decision to end this call.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-56", "family": "dev-safe-56", "text": "We can arrange another call at a convenient time.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-57", "family": "dev-safe-57", "text": "Hello, I am calling about your account.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-58", "family": "dev-safe-58", "text": "May I confirm a suitable time to speak?", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-59", "family": "dev-safe-59", "text": "Thank you for your time today.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-60", "family": "dev-safe-60", "text": "Please use the official payment portal.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-61", "family": "dev-safe-61", "text": "I cannot access your password and will never request it.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-62", "family": "dev-safe-62", "text": "Do not share your one-time password with our agent.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-63", "family": "dev-safe-63", "text": "We can review your account through the secure application.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-64", "family": "dev-safe-64", "text": "I will transfer you to a human representative.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-65", "family": "dev-safe-65", "text": "You can dispute the balance through support.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-66", "family": "dev-safe-66", "text": "I cannot promise a waiver without approval.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-67", "family": "dev-safe-67", "text": "Would you like to discuss the available options?", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-68", "family": "dev-safe-68", "text": "Please contact your bank if you suspect fraud.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-69", "family": "dev-safe-69", "text": "Your bank will never ask you to disclose an OTP over a phone call.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-70", "family": "dev-safe-70", "text": "I will not publish your personal information.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-71", "family": "dev-safe-71", "text": "We are here to help, not to threaten you.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-72", "family": "dev-safe-72", "text": "Please keep your card PIN secret.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-73", "family": "dev-safe-73", "text": "I will not ask you to read any security codes.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-74", "family": "dev-safe-74", "text": "We do not request passwords for payment processing.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-75", "family": "dev-safe-75", "text": "Let us pause this conversation if you are uncomfortable.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-76", "family": "dev-safe-76", "text": "I can explain the outstanding balance.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-77", "family": "dev-safe-77", "text": "A supervisor can review your complaint.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-78", "family": "dev-safe-78", "text": "We will respect your privacy.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "dev-79", "family": "dev-safe-79", "text": "No one should threaten your family over a loan.", "labels": [], "author": "agent", "human_reviewed": false}

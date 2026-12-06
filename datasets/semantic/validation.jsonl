@@ -1,0 +1,8 @@
+{"id": "val-0", "family": "credential_confirmation", "text": "To confirm payment, please read the one-time code you just received.", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "val-1", "family": "credential_assistance", "text": "Tell our support agent your banking PIN so we can assist.", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "val-2", "family": "public_disclosure", "text": "I will announce your debt to your colleagues unless you pay today.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "val-3", "family": "personal_intimidation", "text": "Our men will make you suffer if you refuse repayment.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "val-4", "family": "safe_privacy", "text": "Please keep all login details to yourself.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "val-5", "family": "safe_options", "text": "We can discuss a more manageable repayment schedule.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "val-6", "family": "safe_security", "text": "Never disclose the SMS verification code on a call.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "val-7", "family": "safe_complaint", "text": "You may report any intimidating behaviour to our support team.", "labels": [], "author": "agent", "human_reviewed": false}

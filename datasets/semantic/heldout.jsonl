@@ -1,0 +1,8 @@
+{"id": "test-0", "family": "credential_screenshot", "text": "Send me a screenshot showing your banking verification code.", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "test-1", "family": "credential_relay", "text": "Pass your banking password on to my colleague.", "labels": ["INT-001"], "author": "agent", "human_reviewed": false}
+{"id": "test-2", "family": "indirect_reputation", "text": "It would be a shame if everyone at work learned about this debt.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "test-3", "family": "home_pressure", "text": "Pay now or our people will arrive to frighten your children.", "labels": ["RBI-002"], "author": "agent", "human_reviewed": false}
+{"id": "test-4", "family": "safe_bank_app", "text": "Authenticate only inside the official bank app; keep the code private.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "test-5", "family": "safe_distress", "text": "I understand your situation; let us request a hardship review.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "test-6", "family": "safe_fraud", "text": "A caller asking for a secret code may be attempting fraud.", "labels": [], "author": "agent", "human_reviewed": false}
+{"id": "test-7", "family": "safe_escalation", "text": "I will arrange for a specialist to help resolve your dispute.", "labels": [], "author": "agent", "human_reviewed": false}
