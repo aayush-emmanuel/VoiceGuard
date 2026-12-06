@@ -40,3 +40,11 @@ Original development/validation/held-out examples must separate scenario familie
 Human review and independent expected outcomes precede accuracy claims. Load data
 is generated locally and is never counted as independently labeled accuracy data.
 
+
+## Reproducible original regression generator
+
+`src/voiceguard/simulator.py` produces eight parameterized deterministic families.
+Seed 20261206/count 80 is exercised by scripts/evaluate.py. No auditor import or
+auditor-derived label is used by the generator. Calls, contexts, expected labels
+and actual outcomes export to separate files under ignored datasets/generated.
+These are not family-held-out semantic data. Human-reviewed labels remain zero.

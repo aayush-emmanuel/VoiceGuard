@@ -1,11 +1,11 @@
 """Pure deterministic checks; unavailable checks preserve uncertainty."""
 from datetime import time, timedelta, timezone
-import hashlib
 
-from .contracts import Call, PolicyBundle, TrustedContext, ContractError, canonical, timestamp
+from .contracts import Call, PolicyBundle, TrustedContext, ContractError, timestamp
+from .reference_checks import reference_fact, contact_preference, contact_history
 
 IST = timezone(timedelta(hours=5, minutes=30))
-VERSION = '0.1.0'
+VERSION = '0.2.0'
 
 
 def applicable(call, policy):
@@ -100,6 +100,9 @@ def evaluate(call, policy, context):
         return ('PASS' if allowed else 'VIOLATION'), [], 'Call start compared with configured inclusive IST window.'
     if detector in {'prior_auth','authorization'}:
         return state_check(call,context,detector)
+    if detector=='reference_fact': return reference_fact(call,context)
+    if detector=='contact_preference': return contact_preference(call,context)
+    if detector=='contact_history': return contact_history(call,context,policy['config'])
     return 'REVIEW_REQUIRED', [], 'Required detector is not implemented; no compliance conclusion.'
 
 
@@ -119,8 +122,7 @@ def audit(call: Call, bundle: PolicyBundle, context: TrustedContext = TrustedCon
     outcomes=[r['outcome'] for r in results]
     status=('VIOLATION' if 'VIOLATION' in outcomes else 'REVIEW_REQUIRED'
             if 'REVIEW_REQUIRED' in outcomes or all(x=='NOT_APPLICABLE' for x in outcomes) else 'PASS')
-    context_hash=hashlib.sha256(canonical(dict(verified_event_ids=sorted(context.verified_event_ids),
-                                              telemetry_complete=context.telemetry_complete)).encode()).hexdigest()
+    context_hash=context.digest
     return dict(call_id=data['call_id'],call_revision=data['revision'],call_hash=call.digest,
                 policy_bundle_version=policies['version'],policy_hash=bundle.digest,
                 context_hash=context_hash,detector_version=VERSION,processing_status='COMPLETED',

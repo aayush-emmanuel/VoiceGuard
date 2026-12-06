@@ -1,3 +1,38 @@
+# Current increment — references, contact controls and regression data
+
+2026-12-06 IST. Previous published head e71d78cdb7facdb586209124d3769ed9518e0b9c;
+its hosted CI run 47564364399 passed, including Docker. Current changes are recorded
+in CHANGELOG.md and docs/ISSUES_AND_FIXES.md. The commit containing this entry
+publishes the current increment; CI outcome must be checked for that exact commit.
+
+## Implemented this increment
+
+Frozen BalanceFact/Preference/Contact snapshots and complete context hashes;
+normalized financial_claim events; exact fact matching; scoped outbound preferences;
+configurable contact-frequency review; account/customer-bound history coverage;
+logical contact deduplication/conflict rejection. Prior policy 0.1.0 archived,
+current bundle 0.2.0. Original generator/evaluation across eight scenario families.
+
+## Actual validation
+
+44 tests passed locally (0.288 s). Eighty generated regression cases matched all
+specified per-rule outcomes (30 pass, 20 violation, 30 review). Zero human-reviewed
+labels; not a semantic generalization benchmark. Frozen sample run and uv lock check
+passed. Existing four-call sample still yields three reviews and one timing violation.
+Initial failing regressions for missing history identity and conflicting duplicates
+were fixed without weakening tests. See issue IDs VG-003 and VG-004.
+
+## Phase status and next task
+
+The deterministic subset now includes reference and contact evaluators. Phase 03
+has reproducible synthetic regression data; public corpus acquisition, independent
+human-reviewed labels and family-separated semantic partitions remain incomplete.
+No claim that the complete phase gates or production release are satisfied.
+Next: external data acquisition and a real local semantic model with abstention,
+then authenticated API/PostgreSQL queue/recovery and dashboard. No paid inference.
+
+## Earlier progress (historical; superseded by current increment above)
+
 # Current progress — 2026-12-06 IST
 
 ## Current implementation and acceptance gates

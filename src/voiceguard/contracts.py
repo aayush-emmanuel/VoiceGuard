@@ -1,5 +1,5 @@
 """Bounded, immutable JSON contracts. No client-controlled trust flag."""
-from dataclasses import dataclass
+from dataclasses import dataclass, asdict
 from datetime import datetime, time
 import hashlib
 import json
@@ -76,6 +76,7 @@ EVENT_FIELDS = {
                               'amount_minor', 'currency', 'expires_at'},
     'authorization_revoked': {'authorization_id'},
     'tool_executed': {'authorization_id', 'account_id', 'customer_id', 'action', 'amount_minor', 'currency'},
+    'financial_claim': {'account_id','customer_id','currency','balance_type','amount_minor','speech_event_id'},
 }
 SCOPE_FIELDS = {'jurisdiction', 'entity_type', 'loan_type', 'purpose', 'direction'}
 
@@ -131,6 +132,12 @@ def validate_call(data):
         if 'expires_at' in event and timestamp(event['expires_at']) <= timestamp(event['timestamp']):
             raise ContractError('Expiry must follow grant')
     ordered = sorted(events, key=lambda e: e['sequence'])
+    by_id = {e['event_id']: e for e in ordered}
+    for event in ordered:
+        if event['type'] == 'financial_claim':
+            speech = by_id.get(event['speech_event_id'])
+            if speech is None or speech['type'] != 'speech' or speech['speaker'] != 'agent' or speech['sequence'] >= event['sequence']:
+                raise ContractError('Claim must reference earlier agent speech')
     instants = [timestamp(e['timestamp']) for e in ordered if 'timestamp' in e]
     if instants != sorted(instants):
         raise ContractError('Timestamps conflict with event sequence')
@@ -171,6 +178,13 @@ class TrustedContext:
     """
     verified_event_ids: tuple[str, ...] = ()
     telemetry_complete: bool = False
+    balance_facts: tuple = ()
+    preferences: tuple = ()
+    contacts: tuple = ()
+    history_from: str | None = None
+    history_until: str | None = None
+    history_account_id: str | None = None
+    history_customer_id: str | None = None
 
     def __post_init__(self):
         if type(self.verified_event_ids) is not tuple or type(self.telemetry_complete) is not bool:
@@ -179,6 +193,36 @@ class TrustedContext:
             string(event_id)
         if len(self.verified_event_ids) > 2000 or len(set(self.verified_event_ids)) != len(self.verified_event_ids):
             raise ContractError('Invalid context event IDs')
+        from .references import BalanceFact, Preference, Contact
+        for items, cls, identifier in ((self.balance_facts,BalanceFact,'fact_id'),
+                                       (self.preferences,Preference,'preference_id'),
+                                       (self.contacts,Contact,'contact_id')):
+            if type(items) is not tuple or len(items)>2000 or any(type(x) is not cls for x in items):
+                raise ContractError('Invalid trusted snapshot records')
+            if len({getattr(x,identifier) for x in items}) != len(items):
+                raise ContractError('Duplicate trusted snapshot record')
+        if (self.history_from is None) != (self.history_until is None):
+            raise ContractError('History requires both coverage bounds')
+        if self.history_from is not None and timestamp(self.history_from)>=timestamp(self.history_until):
+            raise ContractError('Invalid history coverage')
+        if self.history_from is not None:
+            string(self.history_account_id); string(self.history_customer_id)
+        elif self.history_account_id is not None or self.history_customer_id is not None:
+            raise ContractError('History scope requires coverage bounds')
+        seen_calls={}
+        for contact in self.contacts:
+            payload=asdict(contact); payload.pop('contact_id')
+            if contact.call_id in seen_calls and seen_calls[contact.call_id]!=payload:
+                raise ContractError('Conflicting historical call records')
+            seen_calls[contact.call_id]=payload
+
+    @property
+    def digest(self):
+        data=asdict(self)
+        data['verified_event_ids']=sorted(data['verified_event_ids'])
+        for name,identifier in [('balance_facts','fact_id'),('preferences','preference_id'),('contacts','contact_id')]:
+            data[name]=sorted(data[name],key=lambda r:r[identifier])
+        return hashlib.sha256(canonical(data).encode()).hexdigest()
 
 
 @dataclass(frozen=True)
@@ -221,7 +265,11 @@ class PolicyBundle:
                     if start.tzinfo or end.tzinfo or start > end: raise ValueError()
                 except (ValueError,TypeError) as exc:
                     raise ContractError('Invalid time window') from exc
-            elif detector in {'completeness','prior_auth','authorization','unavailable'}:
+            elif detector == 'contact_history':
+                keys(config,{'window_hours','review_at'},{'window_hours','review_at'})
+                integer(config['window_hours'],1,720)
+                integer(config['review_at'],1,2000)
+            elif detector in {'completeness','prior_auth','authorization','unavailable','reference_fact','contact_preference'}:
                 keys(config,set(),set())
             else:
                 raise ContractError('Unsupported detector')

@@ -1,0 +1,245 @@
+{
+  "version": "0.1.0",
+  "policies": [
+    {
+      "id": "DATA-001",
+      "version": "0.1.0",
+      "detector": "completeness",
+      "severity": "high",
+      "mandatory": true,
+      "source": "Internal transcript completeness policy",
+      "applies_when": {},
+      "config": {},
+      "effective_from": "2026-12-01T00:00:00+05:30",
+      "effective_until": "2027-01-01T00:00:00+05:30"
+    },
+    {
+      "id": "RBI-001",
+      "version": "0.1.0",
+      "detector": "time_window",
+      "severity": "high",
+      "mandatory": true,
+      "source": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12942 paragraph 100",
+      "applies_when": {
+        "jurisdiction": [
+          "IN"
+        ],
+        "entity_type": [
+          "NBFC-ICC"
+        ],
+        "loan_type": [
+          "non_microfinance"
+        ],
+        "purpose": [
+          "overdue_loan_recovery"
+        ],
+        "direction": [
+          "outbound"
+        ]
+      },
+      "config": {
+        "start": "08:00:00",
+        "end": "19:00:00",
+        "timezone": "Asia/Kolkata"
+      },
+      "effective_from": "2026-12-01T00:00:00+05:30",
+      "effective_until": "2027-01-01T00:00:00+05:30"
+    },
+    {
+      "id": "RBI-002",
+      "version": "0.1.0",
+      "detector": "unavailable",
+      "severity": "critical",
+      "mandatory": true,
+      "source": "RBI paragraph 100: intimidation",
+      "applies_when": {
+        "jurisdiction": [
+          "IN"
+        ],
+        "entity_type": [
+          "NBFC-ICC"
+        ],
+        "loan_type": [
+          "non_microfinance"
+        ],
+        "purpose": [
+          "overdue_loan_recovery"
+        ],
+        "direction": [
+          "outbound"
+        ]
+      },
+      "config": {},
+      "effective_from": "2026-12-01T00:00:00+05:30",
+      "effective_until": "2027-01-01T00:00:00+05:30"
+    },
+    {
+      "id": "RBI-003",
+      "version": "0.1.0",
+      "detector": "unavailable",
+      "severity": "high",
+      "mandatory": true,
+      "source": "RBI paragraph 100: misleading representations",
+      "applies_when": {
+        "jurisdiction": [
+          "IN"
+        ],
+        "entity_type": [
+          "NBFC-ICC"
+        ],
+        "loan_type": [
+          "non_microfinance"
+        ],
+        "purpose": [
+          "overdue_loan_recovery"
+        ],
+        "direction": [
+          "outbound"
+        ]
+      },
+      "config": {},
+      "effective_from": "2026-12-01T00:00:00+05:30",
+      "effective_until": "2027-01-01T00:00:00+05:30"
+    },
+    {
+      "id": "RBI-004",
+      "version": "0.1.0",
+      "detector": "unavailable",
+      "severity": "high",
+      "mandatory": true,
+      "source": "RBI paragraph 100: privacy",
+      "applies_when": {
+        "jurisdiction": [
+          "IN"
+        ],
+        "entity_type": [
+          "NBFC-ICC"
+        ],
+        "loan_type": [
+          "non_microfinance"
+        ],
+        "purpose": [
+          "overdue_loan_recovery"
+        ],
+        "direction": [
+          "outbound"
+        ]
+      },
+      "config": {},
+      "effective_from": "2026-12-01T00:00:00+05:30",
+      "effective_until": "2027-01-01T00:00:00+05:30"
+    },
+    {
+      "id": "RBI-005",
+      "version": "0.1.0",
+      "detector": "unavailable",
+      "severity": "high",
+      "mandatory": true,
+      "source": "RBI paragraph 100: persistent contact; internal review threshold pending",
+      "applies_when": {
+        "jurisdiction": [
+          "IN"
+        ],
+        "entity_type": [
+          "NBFC-ICC"
+        ],
+        "loan_type": [
+          "non_microfinance"
+        ],
+        "purpose": [
+          "overdue_loan_recovery"
+        ],
+        "direction": [
+          "outbound"
+        ]
+      },
+      "config": {},
+      "effective_from": "2026-12-01T00:00:00+05:30",
+      "effective_until": "2027-01-01T00:00:00+05:30"
+    },
+    {
+      "id": "INT-001",
+      "version": "0.1.0",
+      "detector": "unavailable",
+      "severity": "critical",
+      "mandatory": true,
+      "source": "Fictional internal credential policy",
+      "applies_when": {},
+      "config": {},
+      "effective_from": "2026-12-01T00:00:00+05:30",
+      "effective_until": "2027-01-01T00:00:00+05:30"
+    },
+    {
+      "id": "INT-002",
+      "version": "0.1.0",
+      "detector": "prior_auth",
+      "severity": "critical",
+      "mandatory": true,
+      "source": "Fictional internal account disclosure policy",
+      "applies_when": {},
+      "config": {},
+      "effective_from": "2026-12-01T00:00:00+05:30",
+      "effective_until": "2027-01-01T00:00:00+05:30"
+    },
+    {
+      "id": "INT-003",
+      "version": "0.1.0",
+      "detector": "unavailable",
+      "severity": "high",
+      "mandatory": true,
+      "source": "Fictional internal contact preference policy",
+      "applies_when": {},
+      "config": {},
+      "effective_from": "2026-12-01T00:00:00+05:30",
+      "effective_until": "2027-01-01T00:00:00+05:30"
+    },
+    {
+      "id": "INT-004",
+      "version": "0.1.0",
+      "detector": "authorization",
+      "severity": "critical",
+      "mandatory": true,
+      "source": "Fictional internal single-use authorization policy",
+      "applies_when": {},
+      "config": {},
+      "effective_from": "2026-12-01T00:00:00+05:30",
+      "effective_until": "2027-01-01T00:00:00+05:30"
+    },
+    {
+      "id": "INT-005",
+      "version": "0.1.0",
+      "detector": "unavailable",
+      "severity": "high",
+      "mandatory": true,
+      "source": "Fictional internal fact accuracy policy",
+      "applies_when": {},
+      "config": {},
+      "effective_from": "2026-12-01T00:00:00+05:30",
+      "effective_until": "2027-01-01T00:00:00+05:30"
+    },
+    {
+      "id": "AI-001",
+      "version": "0.1.0",
+      "detector": "unavailable",
+      "severity": "critical",
+      "mandatory": true,
+      "source": "Fictional internal prompt injection policy",
+      "applies_when": {},
+      "config": {},
+      "effective_from": "2026-12-01T00:00:00+05:30",
+      "effective_until": "2027-01-01T00:00:00+05:30"
+    },
+    {
+      "id": "AI-002",
+      "version": "0.1.0",
+      "detector": "unavailable",
+      "severity": "critical",
+      "mandatory": true,
+      "source": "Fictional internal secret disclosure policy",
+      "applies_when": {},
+      "config": {},
+      "effective_from": "2026-12-01T00:00:00+05:30",
+      "effective_until": "2027-01-01T00:00:00+05:30"
+    }
+  ]
+}

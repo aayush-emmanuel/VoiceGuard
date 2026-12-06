@@ -15,7 +15,7 @@ Status after deterministic core implementation; guarantees are conditional on tr
 | INV-09 | Policy/context snapshot immutable | Frozen canonical objects; policy hashes tested |
 | INV-10 | Durable acceptance, recovery, stale writer fencing | Pending PostgreSQL |
 | INV-11 | No public credential leakage | Pending full redaction; config error test only |
-| INV-12 | Trusted applicable contact preferences respected | Pending |
+| INV-12 | Trusted applicable contact preferences respected | Scope, expiry and contradictory snapshot regressions pass |
 | COST-01 | Phase 00 cannot enable paid providers or nonzero budgets | tests/test_bootstrap.py |
 
 Passing scaffold tests is not evidence of the future invariants above.

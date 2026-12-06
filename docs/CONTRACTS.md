@@ -37,3 +37,28 @@ Output includes policy/context/call hashes, versions, coverage, rule outcomes an
 event/field references. Raw transcript text is omitted; this is not a full PII-redaction
 system. Caller-supplied IDs must be governed before public API exposure.
 No database/idempotent ingestion or semantic accuracy is claimed.
+
+## Reference checks in 0.2
+
+financial_claim is a normalized event referring to earlier agent speech. Its amount
+is NOT extracted or verified against natural language by this engine. Only a trusted
+normalization adapter may attest that event ID. Unattested claims require review.
+BalanceFact binds account/customer/currency/balance type and a half-open validity
+interval. Missing, stale, wrong-scope or conflicting overlapping facts require review.
+Equal matching facts may coexist. Integer minor units permit exact comparisons.
+
+Preference snapshots bind account/customer/purpose/channel and a validity interval.
+They represent the already-resolved fictional internal policy, including any legal
+exceptions resolved upstream; they are not universal RBI opt-out rights. Conflicting
+current states require review. Inbound contact is outside this outbound-only rule.
+
+History coverage binds account/customer and time bounds. Count distinct historical
+call IDs in [start-window, start), excluding the current call, then add current call.
+Exact duplicate deliveries count once; conflicting records for a call are rejected.
+The demo review trigger is four contacts in 24 hours, configurable in policy JSON.
+This is an internal escalation threshold, not an RBI numerical prohibition. Below
+threshold PASS is only this mechanical trigger's outcome, not a harassment clearance.
+
+Reference snapshots are frozen and included in context hashes. No live upstream
+trust adapter exists; simulator contexts are explicitly synthetic. The prior 0.1.0
+bundle is preserved in policies/archive; callers select snapshots explicitly.

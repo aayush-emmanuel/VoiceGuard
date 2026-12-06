@@ -16,13 +16,15 @@ through versioned checks; results contain evidence references and coverage. Viol
 dominate unresolved checks; missing semantics never become a safe approval.
 
 ## 3. User Interface Design wherever applicable
-A working CLI runs four synthetic calls with one command. API and dashboard remain
+A working CLI runs four synthetic calls with one command. An additional 80 generated
+deterministic regression cases matched their specified per-rule outcomes. API and dashboard remain
 unimplemented. No customer-facing production interface is claimed.
 
 ## 4. System Architecture & Technical Approach
 Pure Python domain library uses immutable canonical JSON snapshots and hashes.
 Strict validation bounds bytes, events and text. Generic policies configure time
 windows and scope. Dictionary state tracks account identity and action-specific grants.
+Reference checks bind account, currency, validity and contact scope.
 Standard-library implementation avoids unavailable package downloads; planned API
 and ML dependencies will require pinned installation. PostgreSQL workers are planned.
 
@@ -33,7 +35,7 @@ it cannot be supplied through public call JSON. Tests exercise time boundaries,
 false-safe prevention and malformed data. Concurrency/recovery remains unimplemented.
 
 ## 6. Empirical Benchmarks & Performance Metrics
-30 tests passed locally in 0.315 s on Windows/Python 3.13.1. Four-call CLI internal
+44 tests passed locally in 0.288 s on Windows/Python 3.13.1. Four-call CLI internal
 processing took 0.015181 s, excluding process/build time. Results: three review, one
 timing violation. These samples are not an accuracy benchmark. No scale claim.
 

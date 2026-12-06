@@ -25,3 +25,13 @@ Correction: validate string type before dictionary/set lookup, including policy
 detector and trusted event IDs. The unchanged regression subsequently passed.
 This is a real AI-generated validation defect, distinct from the earlier tooling issue.
 
+## Genuine application defects — contact history
+
+The new history checker initially returned a per-rule PASS when coverage was marked
+complete but the call had no account ID. It also accepted contradictory history
+rows sharing a call ID. Added test_history_requires_customer_identity_even_with_complete_coverage
+and test_duplicate_call_records_count_once_but_conflicts_reject; both failed before
+the fix. Added required identity checks, account/customer-bound coverage and conflicting
+call-record rejection. Both unchanged tests now pass. Whole-call semantic checks
+still required review during these failures; the defect was a false per-rule PASS.
+

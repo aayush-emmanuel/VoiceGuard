@@ -1,0 +1,28 @@
+{
+  "kind": "synthetic_deterministic_regression",
+  "seed": 20261206,
+  "cases": 80,
+  "matched": 80,
+  "failures": [],
+  "policy_hash": "10ff5f3b821d99cc4dad51583285f5239f91636672414acb720e437c01fa3c54",
+  "elapsed_seconds": 0.010658,
+  "python": "3.13.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "outcomes": {
+    "PASS": 30,
+    "VIOLATION": 20,
+    "REVIEW_REQUIRED": 30
+  },
+  "families": {
+    "balance_match": 10,
+    "balance_mismatch": 10,
+    "balance_missing": 10,
+    "preference_blocked": 10,
+    "preference_allowed": 10,
+    "preference_missing": 10,
+    "contact_below_trigger": 10,
+    "contact_at_trigger": 10
+  },
+  "human_reviewed_labels": 0,
+  "limitations": "Agent-authored regression cases; not independent human labels, held-out ML evaluation or production throughput."
+}

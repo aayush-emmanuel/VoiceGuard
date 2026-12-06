@@ -1,3 +1,11 @@
+# Latest verification
+
+44 tests passed, including reference validity, exact money, contact scope/coverage,
+logical deduplication and seeded scenarios. Run `python scripts/evaluate.py --count 80`
+for the separate deterministic regression report. This is not a held-out ML score.
+
+## Earlier verification
+
 # Current test evidence
 
 30 tests pass: seven bootstrap and 23 contract/engine tests. The engine suite covers

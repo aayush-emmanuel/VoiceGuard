@@ -27,3 +27,7 @@ The assignment wins if examples in the plan conflict with it.
 - End project updates with the verified repository URL once available; until then state
   that GitHub is not connected. Never guess the user's handle or repository URL.
 
+
+- Maintain CHANGELOG.md for every coherent change and docs/ISSUES_AND_FIXES.md for
+  actual issues, causes, fixes/workarounds, reproduction and verification. Preserve
+  unresolved status; cross-reference genuine AI defects in AI_ASSISTANCE_LOG.md.

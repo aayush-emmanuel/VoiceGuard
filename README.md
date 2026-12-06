@@ -54,15 +54,27 @@ that excludes process/build time and is not a throughput benchmark.
 - Exclusive expiry, revocation, failed authentication and single-use grants.
 - Violation precedence; incomplete or unsupported checks remain REVIEW_REQUIRED.
 - Evidence IDs/field references without echoing transcript content.
-- 30 passing tests, including a genuine malformed-input regression.
+- Financial-reference comparison, scoped contact preferences and history review.
+- 44 passing tests and 80 seeded deterministic regression scenarios.
 
 TrustedContext is an internal adapter argument, never a client-provided trust flag.
 CLI has no trusted-context import. Timing checks use declared metadata. The engine
 cannot independently authenticate telecom records; see [contracts](docs/CONTRACTS.md).
 
+## Evaluation and development logs
+
+```sh
+python scripts/evaluate.py --count 80
+```
+
+[All changes](CHANGELOG.md) | [Issues, causes and fixes](docs/ISSUES_AND_FIXES.md)
+
+Generated cases are agent-authored regression fixtures, not human-reviewed semantic
+accuracy evidence. Expected labels are kept separate from calls and trusted context.
+
 ## Still to build
 
-Semantic classifier, financial fact/contact-history checks, authenticated API,
+Semantic classifier, authenticated API,
 PostgreSQL queue/workers, dashboard, full redaction, independent held-out evaluation,
 external corpus imports and realistic throughput/crash-recovery benchmarks.
 All unimplemented mandatory categories are explicit review outcomes. 100,000 calls/day

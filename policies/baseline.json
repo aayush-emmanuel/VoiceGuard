@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "policies": [
     {
       "id": "DATA-001",
@@ -131,8 +131,8 @@
     },
     {
       "id": "RBI-005",
-      "version": "0.1.0",
-      "detector": "unavailable",
+      "version": "0.2.0",
+      "detector": "contact_history",
       "severity": "high",
       "mandatory": true,
       "source": "RBI paragraph 100: persistent contact; internal review threshold pending",
@@ -153,7 +153,10 @@
           "outbound"
         ]
       },
-      "config": {},
+      "config": {
+        "window_hours": 24,
+        "review_at": 4
+      },
       "effective_from": "2026-12-01T00:00:00+05:30",
       "effective_until": "2027-01-01T00:00:00+05:30"
     },
@@ -183,8 +186,8 @@
     },
     {
       "id": "INT-003",
-      "version": "0.1.0",
-      "detector": "unavailable",
+      "version": "0.2.0",
+      "detector": "contact_preference",
       "severity": "high",
       "mandatory": true,
       "source": "Fictional internal contact preference policy",
@@ -207,8 +210,8 @@
     },
     {
       "id": "INT-005",
-      "version": "0.1.0",
-      "detector": "unavailable",
+      "version": "0.2.0",
+      "detector": "reference_fact",
       "severity": "high",
       "mandatory": true,
       "source": "Fictional internal fact accuracy policy",
