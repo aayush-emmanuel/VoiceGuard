@@ -18,6 +18,7 @@ Workarounds leave the underlying environment limitation open.
 | ENV-006 | Docker unavailable locally | Hosted verification available | Run actual Docker build/sample through GitHub Actions | Two previous hosted CI runs passed, including Docker |
 | ENV-007 | Actions workflow collection URL rejected by connector | Workaround | Read supported run/job endpoints instead | Retrieved actual step conclusions and logs |
 | ENV-008 | Local publication manifest output was truncated, so JSON parsing failed before upload | Fixed tooling issue | Increased the bounded command-output budget and parsed the complete manifest before any write | Complete 103,197-character manifest parsed; no partial remote write occurred |
+| ENV-009 | Cached publication parent was unavailable after intervening messages; commit orchestration could not store a returned SHA | Fixed tooling issue | Re-read remote main, supplied its verified parent explicitly, and checked the resulting commit before moving the branch | Remote main verified at 2771d367bb10463beafbb0bc80a75a5b8ab7a7f6; no force update |
 
 ## VG-002 — Malformed-field validation
 

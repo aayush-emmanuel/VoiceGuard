@@ -2,8 +2,10 @@
 
 2026-12-06 IST. Previous published head e71d78cdb7facdb586209124d3769ed9518e0b9c;
 its hosted CI run 47564364399 passed, including Docker. Current changes are recorded
-in CHANGELOG.md and docs/ISSUES_AND_FIXES.md. The commit containing this entry
-publishes the current increment; CI outcome must be checked for that exact commit.
+in CHANGELOG.md and docs/ISSUES_AND_FIXES.md. Implementation published at 2771d367bb10463beafbb0bc80a75a5b8ab7a7f6.
+Hosted CI run 47601130792 passed all tests, generated-case evaluation and Docker.
+The following documentation-only commit records verification with [skip ci]; no
+implementation changes require another build.
 
 ## Implemented this increment
 

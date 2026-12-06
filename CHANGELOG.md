@@ -6,8 +6,9 @@ For causes, fixes and verification, see [issues and fixes](docs/ISSUES_AND_FIXES
 
 ## 2026-12-06 — Financial references, contact controls and synthetic evaluation
 
-Development increment following `e71d78c`; the commit containing this entry records
-its exact publication SHA (a commit cannot contain its own hash).
+Implementation commit: [2771d36](https://github.com/aayush-emmanuel/VoiceGuard/commit/2771d367bb10463beafbb0bc80a75a5b8ab7a7f6).
+A subsequent documentation-only commit records this verification and the final
+publication troubleshooting entry; implementation is unchanged.
 
 ### Added
 
@@ -34,7 +35,8 @@ its exact publication SHA (a commit cannot contain its own hash).
   30 PASS, 20 VIOLATION, 30 REVIEW_REQUIRED. These are agent-authored deterministic
   regression fixtures, not human-reviewed labels or a semantic accuracy benchmark.
 - Frozen offline sample execution and lockfile check passed. No paid inference.
-- Hosted verification for this increment is recorded by its GitHub Actions run.
+- [Hosted CI run 47601130792](https://github.com/aayush-emmanuel/VoiceGuard/actions/runs/47601130792)
+  passed all tests, generated-case evaluation and Docker execution.
 
 ## 2026-12-06 — Reproducibility and successful hosted build
 
