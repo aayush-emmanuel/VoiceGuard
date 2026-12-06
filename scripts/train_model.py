@@ -26,7 +26,7 @@ def train():
     classifiers={}
     for label in LABELS:
         y=np.array([int(label in r['labels']) for r in rows])
-        clf=LogisticRegression(C=4,class_weight='balanced',random_state=42,max_iter=1000,solver='liblinear').fit(x,y)
+        clf=LogisticRegression(C=10,class_weight='balanced',random_state=42,max_iter=1000,solver='liblinear').fit(x,y)
         classifiers[label]=dict(weights=clf.coef_[0].tolist(),intercept=float(clf.intercept_[0]))
     artifact=dict(version='1.0.0',training_sha256=hashlib.sha256(raw).hexdigest(),sklearn_version=sklearn.__version__,
                   training_count=len(rows),human_reviewed_count=0,components=components,classifiers=classifiers,
